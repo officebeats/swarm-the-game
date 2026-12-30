@@ -135,7 +135,7 @@ The final jump smash-cuts to **`ESCAPED: 19 LEFT`**, receipt log of lost friends
   <tr>
     <td width="33%"><img src="assets/acts/ACT-05.png" alt="Locked Teaser — Act 5 Sacrifice" /><br/><sub><b>LOCKED: ACT 5 — SACRIFICE</b> (Rhythm Laser Highway)</sub></td>
     <td width="33%"><img src="assets/acts/ACT-06.png" alt="Locked Teaser — Act 6 The Body" /><br/><sub><b>LOCKED: ACT 6 — THE BODY</b> (Crane &amp; Body Factory)</sub></td>
-    <td width="33%"><img src="assets/acts/ACT-07.png" alt="Locked Teaser — Act 7 Revenge" /><br/><sub><b>LOCKED: ACT 7 — REVENGE</b> (Street / ECG / Mirror Boss)</sub></td>
+    <td width="33%"><img src="assets/acts/ACT-07.png" alt="Locked Teaser — Act 7 Revenge" /><br/><sub><b>LOCKED: ACT 7 — REVENGE</b> (Beat-'Em-Up / ECG / Mirror)</sub></td>
   </tr>
 </table>
 

@@ -241,7 +241,7 @@
 - [RM-6.3-B](assets/rooms/RM-6.3-B.png) — Receipts Read (LVL-6.3, Room B) *(Obj: `Read the receipts together`)*
 - [RM-6.3-C](assets/rooms/RM-6.3-C.png) — The Choice (LVL-6.3, Room C) *(Obj: `Choose who leads us out`)*
 
-### ACT 7 — REVENGE  ·  STREET / ECG / MIRROR BOSS (9→7)
+### ACT 7 — REVENGE  ·  BEAT-'EM-UP / ECG / MIRROR (9→7)
 ![ACT-07](assets/acts/ACT-07.png)
 
 - [RM-7.1-A](assets/rooms/RM-7.1-A.png) — First Name (LVL-7.1, Room A) *(Obj: `Reach the first name`)*

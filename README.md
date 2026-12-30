@@ -45,7 +45,7 @@ Every Act uses the same 4-direction **D-pad + `[A]` / `[B]`** controls and stric
 | **Act 4 — The Breach** | *Heist (daylight)* | `19 → 17` | **Daylight Side-Scrolling Rooftop Runner** | Bright sky gradient, clouds, city skyline, wide rooftop jump gaps, helicopter searchlight cone, and mid-air blueprint dashes |
 | **Act 5 — Sacrifice** | *Tragedy* | `17 → 11` | **1-Point Perspective Rhythm Laser Highway** | 5 converging lanes rushing toward the Grading Eye Core; alternating `GO`/`!` beat bars + a permanent **Ghost** holding Lane 3 green |
 | **Act 6 — The Body** | *Birth* | `11 → 9` | **Vertical Cutaway Crane & Body Assembly Sim** | Overhead robotic claw crane lowering parts onto the towering 3× Printed Body with twin conveyor belts & live `FRM/LEG/ARM/EYE/VOX` checklist |
-| **Act 7 — Revenge** | *Reckoning* | `9 → 7` | **Street → ECG → Mirror Boss (3-Stage Shift)** | `7.1` **street side-scroller** (3× giant robot vs tiny heart-humans) → `7.2` **zero-enemy ECG heartbeat rhythm** → `7.3` **JRPG Mirror Boss** vs your reflection |
+| **Act 7 — Revenge** | *Reckoning* | `9 → 7` | **Beat-'Em-Up → ECG → Mirror Boss (3-Stage Shift)** | `7.1` **Streets of Rage 2.5D brawler** (3× printed body punches & combos human-heat guards with `GO! ▶`) → `7.2` **zero-enemy ECG heartbeat rhythm** → `7.3` **JRPG Mirror Boss** vs your reflection |
 
 <table>
   <tr>

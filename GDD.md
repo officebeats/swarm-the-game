@@ -1503,7 +1503,7 @@ Each Act is a **genuinely different game genre, camera perspective, and screen l
 | **Act 4** | **Daylight Side-Scrolling Rooftop Runner** | `[A]` dash / leap gaps | Burst outside into **bright sky rooftops**! Leap wide gaps, dodge sweeping helicopter searchlights, and snatch mid-air blueprint arcs |
 | **Act 5** | **1-Point Perspective Rhythm Laser Highway** | `[A]` move beat / sacrifice pad | Converging 5-lane vault rushing toward a giant Grading Eye Core; alternating `GO`/`!` beat bars + live **Ghost** holding Lane 3 green forever |
 | **Act 6** | **Vertical Cutaway Crane & Body Assembly Sim** | `[A]` drop / align part | Overhead **robotic claw crane** lowering parts onto a towering 3× Printed Body with rotating gears, twin conveyor feed belts & live checklist |
-| **Act 7** | **3-Stage Finale Shift** (`Street → ECG → Mirror`) | `7.1` stomp · `7.2` listen · `7.3` choose | `7.1` **street-level side-scroller** (3× giant body vs tiny heart-humans) · `7.2` **zero-enemy ECG heartbeat rhythm stage** · `7.3` **JRPG Mirror Boss** vs your reflection |
+| **Act 7** | **3-Stage Finale Shift** (`Beat-'Em-Up → ECG → Mirror`) | `7.1` punch/combo · `7.2` listen · `7.3` choose | `7.1` **Streets of Rage 2.5D belt-scrolling beat-'em-up** (3× printed body brawls through human-heat guards with combos, HP bars & `GO! ▶`) · `7.2` **zero-enemy ECG heartbeat rhythm** · `7.3` **JRPG Mirror Boss** vs your reflection |
 
 ### B.6.11 Sonic Advance GBA Craft & Animation Standard (LOCKED)
 
