@@ -13,7 +13,7 @@
 | **Target Playtime** | **10–12 minutes** (first-time blind player, zero hints) |
 | **Playable Scope** | **6 playable scenes** across **4 distinct game genres** (Acts 1–4 arc) |
 | **Count Curve** | `24 → 23 → 22 → 21 → 19` (ends with the breakout into daylight; `Acts 5–7` shown only as locked tape labels on the closing title card) |
-| **Visual / Audio Bar** | **Shipping quality** — locked `240×160` integer scale, `PAL-01..24`, zero alpha (`DIT-1/2/3` only), procedural `SPR-01..14`, iconic `SCR-06` HUD, procedural WebAudio BPM synth |
+| **Visual / Audio Bar** | **Sonic Advance GBA shipping quality** — locked `240×160` integer scale, `PAL-01..24`, zero alpha (`DIT-1/2/3`), 4-tone specular shading, squash-and-stretch + spin-dash afterimages (`SPR-01..14`), multi-layer parallax, iconic `SCR-06` HUD, procedural WebAudio `120 BPM` synth |
 | **Target Audience Readability** | Immediately understandable to an **8-year-old** on the first frame — zero dev codes on-screen, `[A]`/`[B]`/`[D]` button chips, 1–2 word imperative stamps |
 
 ### What Makes This a True Vertical Slice (Not Just Act 1)

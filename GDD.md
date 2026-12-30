@@ -1505,6 +1505,15 @@ Each Act is a **genuinely different game genre, camera perspective, and screen l
 | **Act 6** | **Vertical Cutaway Crane & Body Assembly Sim** | `[A]` drop / align part | Overhead **robotic claw crane** lowering parts onto a towering 3× Printed Body with rotating gears, twin conveyor feed belts & live checklist |
 | **Act 7** | **3-Stage Finale Shift** (`Street → ECG → Mirror`) | `7.1` stomp · `7.2` listen · `7.3` choose | `7.1` **street-level side-scroller** (3× giant body vs tiny heart-humans) · `7.2` **zero-enemy ECG heartbeat rhythm stage** · `7.3` **JRPG Mirror Boss** vs your reflection |
 
+### B.6.11 Sonic Advance GBA Craft & Animation Standard (LOCKED)
+
+All sprites, backgrounds, UI frames, and animations target the **Game Boy Advance 240×160 craft bar** (*Sonic Advance* series benchmark, strictly within `PAL-01..24`, zero alpha):
+
+- **4-Tone Specular Shading (No Flat Boxes):** Every character, tube, cloud, girder, rooftop, and HUD bezel uses at least 3–4 value steps: crisp top-left specular highlight (`PAL-22`/`PAL-05`), vibrant midtone body, hue-shifted shadow band, and cast drop-shadow (`DIT-1`).
+- **Squash-and-Stretch & Speed-Blur Motion:** Idle animations breathe with 1 px squash-and-stretch (`SPR-01`); sprints lean forward with rhythmic trailing blur (`SPR-02`); dashes compress into a **spinning kinetic ball (`SPR-03`)** with `DIT-1`/`DIT-3` cyan-white afterimage ghosts and star sparks.
+- **Multi-Layer Parallax & Architectural Trim:** Environments layer distant sky/stars, mid parallax silhouettes/columns, and foreground beveled trim (checkered rooftops, glossy cylindrical tubes with brass collars, riveted steel panels, speed-boost chevron pads, glowing streetlamp cones).
+- **Zero Repeated Stage Templates:** Every round in Act 1 (`RM-1.1-A..1.3-C`) and every level phase (`x.1` / `x.2` / `x.3`) in Acts 2–7 renders its own distinct mechanical state and visual landmark.
+
 ### B.7b Per-level assignment table (STR + NAM/ADJ) — locked
 
 - Every Act 2–7 level uses only listed entries.
