@@ -8,9 +8,7 @@
 
 ![SWARM Key Art](assets/reference/REF-01_key-art.png)
 
-**240×160 Native Integer Scale · 24 Locked Colors (`PAL-01..24`) · Zero External Assets · Single-File HTML5 / PWA**
-
-[Read the Full GDD (`GDD.md`)](GDD.md) · [Visual Reference Pack (`VISUAL-REFERENCE.md`)](VISUAL-REFERENCE.md) · [Download Deck (`SWARM-Visual-Reference.pdf`)](SWARM-Visual-Reference.pdf)
+[GDD](GDD.md) · [Visual Reference](VISUAL-REFERENCE.md) · [PDF Deck](SWARM-Visual-Reference.pdf)
 
 </div>
 
