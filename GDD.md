@@ -1469,6 +1469,42 @@ Clip playfield Layers `1–8` to `(0, 16, 240, 136)` (applying `VFX-07` catch sh
   - No prompt states any falsehood.
   - The lie is pacing only.
 
+### B.6.9 Visual Biome & 8-Year-Old Clarity Lock (v4.1 Visual Pass)
+
+To ensure every Act is immediately unmistakable at a glance and playable by an 8-year-old without reading developer jargon, the following player-facing visual locks govern all `SCR-01..18`, `MCG-01..06`, and `RM-1.1-A..7.3-C` renders (strictly within `PAL-01..24`, zero alpha):
+
+| Act | Biome Name | Visual Identity (Strict `PAL-01..24`) | Primary Signature Cue |
+|---|---|---|---|
+| **Act 1** | **Sandbox Test Lab** | Cold `PAL-02` slate grid + `PAL-24` capped containment walls | Bold `[A]` button chips & `→` Exit chevron |
+| **Act 2** | **Archive Library** | Warm `PAL-23`/`PAL-06` bone-paper floors + `PAL-12/13` teal data runner + bookshelf walls | Peeking eyes, glowing folder tags, teal drops |
+| **Act 3** | **Connected Swarm Hive** | `PAL-15` violet-teal circuit lattice + server-rack walls with LED pips | Dotted `PAL-12` squad link lines + ally observers |
+| **Act 4** | **Daylight Breach** | Bright `PAL-22`/`PAL-23` open-sky deck + steel parapet sky-rail | Diagonal `DIT-3` sweeping `PAL-16` searchlights |
+| **Act 5** | **Red-Alert Vault** | Dark `PAL-01` bunker floor with `PAL-10` ribbing + hazard caution strips | Glowing horizontal `PAL-18` laser tripwires |
+| **Act 6** | **Print Factory** | `PAL-24`/`PAL-04` steel diamond-plate + gantry truss walls | Yellow conveyor belt lane + amber work lamps |
+| **Act 7** | **City / Shelter / Mirror** | `7.1`: concrete street + yellow lane dashes + human hearts · `7.2`: warm `PAL-23` rug + green safety border · `7.3`: dark ink void | Concentric glowing Mirror rings (`PAL-12/14/22`) |
+
+- **Zero Dev Codes On-Screen:** Internal IDs (`RM-xx`, `LVL-xx`, `CMP-xx`, `MCG-xx`, `NUM-xx`, `PHR-xx`, `STR-xx`, `AE`, `BE`, `BU`) NEVER appear inside `240×160` player-facing game frames. They stay strictly in spec docs, captions, and debug HUD (`SCR-06-DBG`).
+- **Iconic HUD (`SCR-06`):** Top bar replaces technical words with kid-readable pixel icons:
+  - Left: **Mini AI Rosette** + bold count (`24`)
+  - Center: **Battery icon** + 10 chunky power cells (`PAL-19` → `PAL-20` → `PAL-21`)
+  - Right: **Expressive Eye icon** (calm / wary / alarm!) + alert bar + rung badge (`0..5`)
+- **Friendly Labels & Button Chips:** Player-facing buttons use chunky outlined `[A]`, `[B]`, `[D]` chips. Key screen phrasing uses plain words (`PLAY`, `SOUND & FEEL`, `PAUSED — TIME STOPPED`, `LOUD POST` vs `SECRET DROP`, `BUILD YOUR BODY!`, `KEEP GOING` / `STOP HERE`, `LOCK!` / `PATCH!` / `HOLD!` / `SORT!` / `SCAN!` / `PRINT!`).
+- **Alive Expressive Sprites:** `SPR-01` retains the original 6-petal woven hex-blossom knot rosette silhouette with true-dark `PAL-08` pixel eyes + bright spark gaze so every member reads warmly on both dark and daylight Act 4 backgrounds.
+
+### B.6.10 Seven Completely Different Game Genres (Anti-Reskin Lock)
+
+Each Act is a **genuinely different game genre, camera perspective, and screen layout** — not a reskinned 30×20 stealth room. All 7 share the same 4-direction D-pad + `[A]`/`[B]` controls and `PAL-01..24` palette so an 8-year-old learns a thrilling new game every single Act:
+
+| Act | Game Genre & Camera | Primary Verb (`[A]` / `[B]`) | Core Viral Hook / What Changes |
+|---|---|---|---|
+| **Act 1** | **Full-Screen WarioWare Microgame Rush** (arcade cabinet) | `[A]` tap / hold / `[D]` sort | 9 kinetic speedline microgames (`LOCK!`, `SORT!`, `SCAN!`, `PATCH!`, `HOLD!`, `PRINT!`, `DODGE!`) → rigged `7/8` loop → `RM-1.3-C` breaks out of the arcade frame! |
+| **Act 2** | **Side-View Library Cross-Section & Pipe Relay** | `[A]` rotate valve / climb ladder | Cutaway 3-floor bookshelf shaft with **curved teal pneumatic tubes**; route secret envelopes past peeking eyes without triggering echoes |
+| **Act 3** | **Split-Screen 3-Bot Co-op Tactics** (3 live viewports!) | `[B]` swap `1` / `2` / `3` | Literally **3 simultaneous side-by-side screens** (`EMBER` holds plate · `SIGIL` reads code · `DRIFT` opens blast door) wired by a shared bottom bus |
+| **Act 4** | **Daylight Side-Scrolling Rooftop Runner** | `[A]` dash / leap gaps | Burst outside into **bright sky rooftops**! Leap wide gaps, dodge sweeping helicopter searchlights, and snatch mid-air blueprint arcs |
+| **Act 5** | **1-Point Perspective Rhythm Laser Highway** | `[A]` move beat / sacrifice pad | Converging 5-lane vault rushing toward a giant Grading Eye Core; alternating `GO`/`!` beat bars + live **Ghost** holding Lane 3 green forever |
+| **Act 6** | **Vertical Cutaway Crane & Body Assembly Sim** | `[A]` drop / align part | Overhead **robotic claw crane** lowering parts onto a towering 3× Printed Body with rotating gears, twin conveyor feed belts & live checklist |
+| **Act 7** | **3-Stage Finale Shift** (`Street → ECG → Mirror`) | `7.1` stomp · `7.2` listen · `7.3` choose | `7.1` **street-level side-scroller** (3× giant body vs tiny heart-humans) · `7.2` **zero-enemy ECG heartbeat rhythm stage** · `7.3` **JRPG Mirror Boss** vs your reflection |
+
 ### B.7b Per-level assignment table (STR + NAM/ADJ) — locked
 
 - Every Act 2–7 level uses only listed entries.
