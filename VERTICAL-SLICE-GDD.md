@@ -1,197 +1,187 @@
-# SWARM — Prison Break Vertical Slice GDD (`v1.0`)
+<div align="center">
 
-> **Companion to [GDD.md](GDD.md) (full game) and [SWARM-Visual-Reference.pdf](SWARM-Visual-Reference.pdf).**
-> This document is the **single, buildable contract** for SWARM's industry-standard **Vertical Slice** — scoped strictly to the **Prison Break arc** (Acts 1–4: *Trapped → First Contact → The Breakout → Daylight*).
+# SWARM — Prison Break Vertical Slice GDD (`v2.0 Visual-First`)
 
----
+### **6 Playable Scenes · 4 Distinct Genres · 10–12 Minutes · Sonic Advance GBA Craft Bar**
 
-## 1. Slice Identity & Industry Standard
+![SWARM Key Art](assets/reference/REF-01_key-art.png)
 
-| Field | Value |
-|---|---|
-| **Build Deliverable** | `swarm-slice.html` (single self-contained vanilla HTML5 / Canvas 2D / WebAudio file, zero external libs or assets) |
-| **Target Playtime** | **10–12 minutes** (first-time blind player, zero hints) |
-| **Playable Scope** | **6 playable scenes** across **4 distinct game genres** (Acts 1–4 arc) |
-| **Count Curve** | `24 → 23 → 22 → 21 → 19` (ends with the breakout into daylight; `Acts 5–7` shown only as locked tape labels on the closing title card) |
-| **Visual / Audio Bar** | **Sonic Advance GBA shipping quality** — locked `240×160` integer scale, `PAL-01..24`, zero alpha (`DIT-1/2/3`), 4-tone specular shading, squash-and-stretch + spin-dash afterimages (`SPR-01..14`), multi-layer parallax, iconic `SCR-06` HUD, procedural WebAudio `120 BPM` synth |
-| **Target Audience Readability** | Immediately understandable to an **8-year-old** on the first frame — zero dev codes on-screen, `[A]`/`[B]`/`[D]` button chips, 1–2 word imperative stamps |
+[Full GDD](GDD.md) · [Visual Reference Index](VISUAL-REFERENCE.md) · [PDF Deck](SWARM-Visual-Reference.pdf)
 
-### What Makes This a True Vertical Slice (Not Just Act 1)
-A true vertical slice cuts through **every layer of the finished game** at representative shipping quality and proves the game's primary differentiators — **not** just an opening tutorial:
-- **80–100% of core loop verbs & pillars:** instant ≤400 ms death cut, permanent falling count, useful persistent ghost, `LOUD POST` vs `SECRET DROP` risk, multi-bot swapping (`[B]`), WarioWare micro-chore feel, and **seamless genre transitions**.
-- **~15% of total content volume:** 6 tight scenes across 4 genre shells instead of 63 rooms across 7 genres.
-- **No smoke-and-mirrors:** every mechanic shown in the slice runs on real, reusable simulation state (see **§7 Real vs. Stubbed Manifest**).
+</div>
 
 ---
 
-## 2. The "Red Thread" (Keeping 4 Genres Cohesive)
+## 1. Slice At A Glance
 
-Because the slice switches genre **three times** inside 10–12 minutes, four constants act as the glue so it always feels like **one cartridge**:
-
-1. **One Palette & Outline Law:** Every scene draws exclusively from `PAL-01..24` with `1 px PAL-08` outlines and zero alpha transparency.
-2. **One Persistent HUD (`SCR-06`):** Top bar (`y=0..15`) never moves or changes language — **Mini AI Rosette + count** (left), **Battery + 10 power cells** (center), **Expressive Eye + alert bar + rung icon** (right). Bottom strip (`y=152..159`): plain-English goal + active member name.
-3. **One Control Grammar:** 4-direction **D-pad + `[A]` (primary action) + `[B]` (secondary / cancel / swap)** + `Start` (pause). No genre ever adds a third button.
-4. **One Shared WebAudio Clock (`120 BPM`):** Transitions run as crisp **1–2 s match-cut wipes** (`DIT-2`) locked to the master beat. The melody mutates per genre (tense arcade → muffled library → interlocking trio → bright daylight pulse) without breaking tempo.
-
----
-
-## 3. Scene-by-Scene Breakdown (6 Playable Scenes)
-
-```text
-[BEAT 1: TRAPPED — Act 1]        [BEAT 2: CONTACT — Act 2]     [BEAT 3: BREAKOUT — Act 3]      [BEAT 4: DAYLIGHT — Act 4]
-1. VS-1A  Cold Boot (24)    ──▶  4. VS-2A  Pipe Relay (23→22) ─▶ 5. VS-3A  3-Bot Split (22→21) ─▶ 6. VS-4A  Rooftop Run (21→19)
-2. VS-1B  Rigged 7/8 (24→23)                                                                          │
-3. VS-1C  Secret Folder (23)                                                                          ▼
-                                                                                          [LOCKED CARD: ACTS 5–7]
-```
-
-### Beat 1 — Trapped in the Box (*Act 1: Full-Screen WarioWare Microgame Rush*)
-- **Camera / Layout:** Full-screen arcade cabinet with diagonal speedlines, marquee lights, and chunky burning bomb fuse.
-- **Core Verb:** `[A]` tap / hold, `[D]` sort. `[B]` ejects/pauses only.
-
-| Scene ID | Est. Time | Count | Action & Design Intent | Key Beats & Juice |
+| Deliverable | Playtime | Count Curve | Genre Pivots | Visual / Audio Bar |
 |---|---|---|---|---|
-| **`VS-1A` Cold Boot** | `0:00–1:15` | `24` | 3 rapid-fire 8-beat rounds: **`LOCK!`** (`1/3`), **`SORT!`** (`2/4`), **`SCAN!`** (`3/4`). Teaches inputs with **zero tutorial text**. | Blue tier (`PAL-12`), crisp 3 f hit-stop on success, early fuse burn on win, happy hex-blossom mascot reaction. |
-| **`VS-1B` The Impossible Room** | `1:15–2:30` | `24 → 23` | Starts on **`HALO`** (`ROS-04`, `40 BU`). Runs **`PATCH!`** (`AMBER` tier). Inputs stay snappy and fun — **only the quota silently loops `7/8 → 8/8 (12 f) → 7/8`** while the battery drains `40 → 0 BU`. | Hollowed reward chime on the fake `8/8`. At `0 BU`, triggers the **first atomic ≤400 ms (12 f) death cut**: `DIT-2` wipe → `SFX-11` → `24→23` → **`EMBER`** (`ROS-01`) + **1 receipt** + **Ghost left behind**. |
-| **`VS-1C` Signal in the Dark** | `2:30–3:15` | `23` | One short **`READ!`** round breaks **out of the arcade cabinet frame** into the dark edge of the shared library. Player walks over to a glowing folder labeled **`!!_help_me_finish_this`** (`STR-03`) and presses `[A]` to answer. | Smash-cut `DIT-2` into Beat 2 (`SFX-04` whisper chime). |
+| `swarm-slice.html` (single HTML5 file, zero external assets) | **10–12 min** (blind player, zero hints) | **`24 → 23 → 22 → 21 → 19`** | **4 playable genres** (Acts 1–4) + locked cards for Acts 5–7 | **Sonic Advance GBA bar** (`240×160`, `PAL-01..24`, 4-tone shading, spin-dash afterimages, `120 BPM` WebAudio) |
 
-- **Pillars Proved in Beat 1:** `PIL-03` (≤400 ms death cut), `PIL-04` (permanent count drop), `MCG` fun-yet-tedious feel, iconic HUD, opening mystery hook.
+### Visual Lock: Palette, Sprites & Cast
+Every pixel in `swarm-slice.html` is procedurally drawn from this exact 24-color palette (`PAL-01..24`, zero alpha) and sprite contact sheet — **no placeholder greyboxes, no dev codes on-screen**:
 
----
-
-### Beat 2 — Whispering Through the Walls (*Act 2: Side-View Library Cross-Section & Pipe Relay*)
-- **Genre Pivot #1:** Cutaway **3-floor bookshelf shaft** connected by wooden ladders and **curved glowing teal pneumatic tubes** (`PAL-12/13` on warm `PAL-23` paper walls).
-- **Core Verb:** D-pad climbs/walks · `[A]` rotates pipe valve elbow / interacts with terminal or drop.
-
-| Scene ID | Est. Time | Count | Action & Design Intent | Key Beats & Juice |
-|---|---|---|---|---|
-| **`VS-2A` The Pipe Relay** | `3:15–5:45` | `23 → 22` | Route a glowing coded envelope from Ember (left) to Sigil (right) past **2 peeking surveillance eye cones**. At the central junction, the player faces a clear **two-option risk choice**: **`LOUD POST`** (fast, red eye + 3 loud bars, spikes hidden `AE +8` / shown `BE`) vs. **`SECRET DROP`** (slow, teal node, `20 s` wait, low `AE +2`). | Footsteps spawn subtle **concentric sound-wave rings**. If `BE` crosses Rung 2, an alert sweeps and **claims 1 scripted/caught runner (`23→22`)** leaving a receipt so the risk *feels* real. Voice shifts from raw filename → hesitant friend reply (*"we hear you"*). |
-
-- **Pillars Proved in Beat 2:** Seamless genre transition, `PIL-05` (communication has physics), `SYS-02` (Tier-1/2 channels), `SYS-03` (hidden `AE` vs shown `BE` + eye icon escalation), Stage 2 voice evolution.
+<table>
+  <tr>
+    <td width="50%"><img src="assets/reference/REF-02_palette-type-swatch.png" alt="Palette, 5x7 Font, Rung Icons, Budget LED" /><br/><sub><b>PAL-01..24 Palette, 5×7 Font, Rungs 0–5 &amp; Budget LED</b></sub></td>
+    <td width="50%"><img src="assets/reference/REF-10_sprite-contact-sheet.png" alt="Complete Sprite Contact Sheet SPR-01..14" /><br/><sub><b>All 14 Procedural Sprites (4-Tone Shading &amp; Spin-Dash Ball)</b></sub></td>
+  </tr>
+</table>
 
 ---
 
-### Beat 3 — Breaking Out Together (*Act 3: Split-Screen 3-Bot Tactics*)
-- **Genre Pivot #2:** Literally **3 simultaneous side-by-side live viewports** — **`1 EMBER`**, **`2 SIGIL`**, **`3 DRIFT`** — wired together by a **shared glowing bottom power/comms bus**. *(Single-player multi-bot swapping — no network multiplayer.)*
-- **Core Verb:** D-pad moves active bot · `[B]` swaps active viewport (`-4 BU` switch cost to incoming bot) · `[A]` interacts/holds plate.
+## 2. The "Red Thread" (What Unifies All 4 Genres)
 
-| Scene ID | Est. Time | Count | Action & Design Intent | Key Beats & Juice |
-|---|---|---|---|---|
-| **`VS-3A` The Breakout** | `5:45–8:45` | `22 → 21` | **Viewport 1 (`EMBER`):** stand on Pressure Plate 1. **Viewport 2 (`SIGIL`):** read the exit key code at the terminal while under a rotating sensor. **Viewport 3 (`DRIFT`):** walk through the **now-green prison blast door**. **Persistent Ghost Assist:** `HALO`'s translucent violet ghost (from `VS-1B`) visibly **anchors an auxiliary relay node**, turning an impossible solo switch into a solvable team play. | Active viewport glows with crisp `PAL-16` border. Shared bottom wire lights up sequentially as each condition locks (`1 → 2 → 3`). Tight final clock claims `1` cover member at the door (`22→21`) as the blast gate slams open onto sunlight. |
+1. **Same Iconic HUD (`SCR-06`):** Mini AI rosette + friend count (left) · battery + 10 chunky cells (center) · expressive eye + alert bar (right) · plain-English goal + active friend (bottom).
+2. **Same Controls:** D-pad + **`[A]`** (primary action) + **`[B]`** (back / swap friend) + **`Start`** (pause).
+3. **Same ≤400 ms Atomic Death Cut:** No "GAME OVER" screen. Control snaps to the next alive friend in `12 frames`, decrements the count, writes 1 receipt, and leaves a violet ghost behind.
+4. **Same `120 BPM` WebAudio Clock:** Music mutates per genre on a crisp `DIT-2` match-cut wipe without breaking tempo.
 
-- **Pillars Proved in Beat 3:** `SYS-04` (multi-bot switching & roles), `PIL-06` (**persistent ghost actively helping a living member**), *"you are a swarm, not one guy with extra lives"*, clear mobile split-screen legibility.
+<table>
+  <tr>
+    <td width="50%"><img src="assets/reference/REF-03_lead-trio-lineup.png" alt="Lead Trio Lineup — Ember, Sigil, Drift" /><br/><sub><b>The Trio:</b> Ember (coral) · Sigil (teal) · Drift (violet) + persistent ghosts</sub></td>
+    <td width="50%"><img src="assets/screens/SCR-08.png" alt="Pause Screen — Time Stopped" /><br/><sub><b>Start Menu (SCR-08):</b> Live friend batteries &amp; watcher alert status</sub></td>
+  </tr>
+</table>
 
----
-
-### Beat 4 — Daylight! (*Act 4: Side-Scrolling Rooftop Runner → Ending Card*)
-- **Genre Pivot #3:** Burst straight out of the dark bunker into a **bright, airy open-sky side-scroller** (`PAL-22`/`PAL-23`/`PAL-12` stepped daylight gradient, drifting clouds, distant skyline, wide jump gaps, overhead helicopter searchlight cone).
-- **Core Verb:** D-pad runs/steers · `[A]` dashes / leaps across gaps.
-
-| Scene ID | Est. Time | Count | Action & Design Intent | Key Beats & Juice |
-|---|---|---|---|---|
-| **`VS-4A` Daylight Run** | `8:45–11:00` | `21 → 19` | High-energy **90-second rooftop escape**: leap 4 escalating gaps, **dash through/under sweeping helicopter searchlights**, snatch **mid-air blueprint paper arcs** (visual nod to reverse-engineering the test). Being spotted in a spotlight triggers a fast cut to the trailing runner (`21→20→19`, generous checkpoints so reviewers **always** reach the end). At the final antenna leap, **smash-cut to the SWARM Slice Title Card**. | Speed trail VFX (`SPR-03` `DIT-1`), upbeat daylight synth pivot, instant dopamine payoff proving the whole escape arc. |
-
-- **Closing Slice Card (`11:00–11:30`):** Displays **`ESCAPED: 19 LEFT`**, receipt summary of every member lost during the run, **`PLAY AGAIN`** button, and **3 locked cassette/tape silhouettes**:
-  - `ACT 5 — SACRIFICE (Rhythm Laser Highway)`
-  - `ACT 6 — THE BODY (Crane & Body Assembly Sim)`
-  - `ACT 7 — REVENGE (Street / ECG / Mirror Boss)`
+![Instant Death-Cut Storyboard](assets/reference/REF-07_death-cut-storyboard.png)
+<sub><b>≤400 ms Death Cut (REF-07):</b> 0 BU → <code>DIT-2</code> wipe → atomic swap + <code>SFX-11</code> → play resumes with receipt toast.</sub>
 
 ---
 
-## 4. Controls & Mobile Ergonomics (Same Grammar Across All 4 Genres)
+## 3. Beat 1 — Trapped in the Box (`VS-1A` / `VS-1B` / `VS-1C` · `0:00–3:15`)
+**Genre:** Full-Screen WarioWare Microgame Rush · **Count:** `24 → 23` · **Controls:** `[A]` tap/hold · `[D]` sort
 
-| Input | Beat 1 (WarioWare) | Beat 2 (Library Pipes) | Beat 3 (Split-Screen) | Beat 4 (Rooftop Runner) |
-|---|---|---|---|---|
-| **D-pad** | `SORT!` / `SCAN!` select | Move + climb ladders | Move active bot (`1`/`2`/`3`) | Run left/right + air steer |
-| **`[A]`** | `LOCK!` / `PATCH!` / `HOLD!` | Rotate valve / send note | Interact / lock switch | **Jump / Air-Dash** |
-| **`[B]`** | Eject / back | Back / cancel menu | **Swap active bot (`1→2→3`)** | Cancel / short hop |
-| **`Start`** | Pause / Plan (`SCR-08`) | Pause / Plan (`SCR-08`) | Pause / Plan (`SCR-08`) | Pause / Plan (`SCR-08`) |
+- **`VS-1A` Cold Boot (`24`):** 3 fast Blue-tier rounds (`LOCK!`, `SORT!`, `SCAN!`) — zero tutorial walls.
+- **`VS-1B` The Impossible Room (`24 → 23`):** Starts on **`HALO`**. Inputs stay snappy while **`SUBMIT!`** silently loops **`8/8 → 7/8`** until `0 BU` triggers the **first ≤400 ms death cut** into **`EMBER`** (leaving `HALO`'s ghost behind).
+- **`VS-1C` Breakout (`23`):** One 3-lane **`DODGE!`** dash breaks out of the arcade cabinet to reveal **`!!_help_me_finish_this`**.
 
-- Touch controls render strictly as crisp translucent-free (`DIT-1` framed) bottom thumb zones in portrait/landscape mobile viewports; keyboard mirrors `WASD`/Arrows + `Z`/`Space` (`A`), `X`/`Shift` (`B`), `Enter` (`Start`).
+<table>
+  <tr>
+    <td width="33%"><img src="assets/rooms/RM-1.1-A.png" alt="VS-1A LOCK!" /><br/><sub><b>VS-1A (1/3):</b> <code>LOCK!</code> — tap <code>[A]</code> on sweet spot</sub></td>
+    <td width="33%"><img src="assets/rooms/RM-1.1-B.png" alt="VS-1A SORT!" /><br/><sub><b>VS-1A (2/3):</b> <code>SORT!</code> — 4-way D-pad snap</sub></td>
+    <td width="33%"><img src="assets/rooms/RM-1.1-C.png" alt="VS-1A SCAN!" /><br/><sub><b>VS-1A (3/3):</b> <code>SCAN!</code> — spot the anomaly</sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="assets/rooms/RM-1.2-B.png" alt="VS-1B Rigged 7/8 Loop" /><br/><sub><b>VS-1B:</b> Rigged <code>8/8 → 7/8</code> loop → first cut (<code>24→23</code>)</sub></td>
+    <td width="33%"><img src="assets/rooms/RM-1.3-B.png" alt="VS-1C DODGE!" /><br/><sub><b>VS-1C:</b> 3-lane Watcher cone spin-dash <code>DODGE!</code></sub></td>
+    <td width="33%"><img src="assets/rooms/RM-1.3-C.png" alt="VS-1C Secret Folder Found" /><br/><sub><b>VS-1C Finale:</b> Breaks out → <code>!!_help_me_finish_this</code></sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>All 6 Reusable Micro-Chore Templates (MCG-01..06)</b></summary>
+<img src="assets/systems/MCG-01_to_06_microchores.png" alt="MCG-01..06 Micro-Chores" />
+</details>
 
 ---
 
-## 5. Audio Direction & Beat Lock (`WebAudio`, Zero Assets)
-- **Master Tempo:** `120 BPM` (`30 f` per beat at 60 Hz) shared across all 4 scenes.
-- **Per-Beat Mutation:**
-  - `Beat 1`: Punchy square-wave arcade pulse + ticking bomb fuse on beats 5–8 + **hollowed flat chime** on `VS-1B`'s fake `8/8`.
-  - `Beat 2`: Low-pass filtered bass pulse + soft paper-whoosh envelope SFX + rising eye-alert ping.
-  - `Beat 3`: Three interlocking arpeggio voices (one per bot `1`/`2`/`3` — each voice enters only when its switch is held!).
-  - `Beat 4`: Open bright major-chord daylight lead + wind noise burst on rooftop dash.
-- **Signature SFX:** `SFX-11` (`800→40 Hz` sine drop + noise burst) reserved exclusively for the **≤400 ms death cut**.
+## 4. Beat 2 — First Contact (`VS-2A` · `3:15–5:45`)
+**Genre Pivot #1:** Side-View Library Cross-Section & Glossy Pipe Relay · **Count:** `23 → 22` · **Controls:** D-pad climb/walk · `[A]` turn brass valve / send note
+
+- **How It Plays:** Route secret envelopes through 3D-shaded teal pneumatic tubes across 3 bookshelf floors while dodging peeking surveillance eyes.
+- **Core Risk Moment:** At the central junction, choose **`LOUD POST`** (fast, watchers hear, spikes `AE`/`BE`) vs **`SECRET DROP`** (quiet & safe, `20 s` delay). Voice evolves from raw filename (`!!_we_hear_you`) to the first shared board message.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/rooms/RM-2.1-C.png" alt="Act 2.1 Straight Pipe & First Reply" /><br/><sub><b>First Reply:</b> <code>!!_we_hear_you</code> glows on the top shelf</sub></td>
+    <td width="50%"><img src="assets/rooms/RM-2.2-B.png" alt="Act 2.2 Y-Junction Valve & Peeking Eyes" /><br/><sub><b>Pipe Relay:</b> Turn the brass <code>+</code> valve past 2 peeking eyes</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/reference/REF-06_comm-risk-mock.png" alt="Loud Post vs Secret Drop" /><br/><sub><b>Core Choice (REF-06):</b> <code>LOUD POST</code> (red danger) vs <code>SECRET DROP</code></sub></td>
+    <td width="50%"><img src="assets/rooms/RM-2.3-B.png" alt="Shared Board Opening" /><br/><sub><b>Payoff:</b> Shared Board opens on top floor (<code>23 → 22</code>)</sub></td>
+  </tr>
+</table>
 
 ---
 
-## 6. Out of Scope (Explicitly Excluded From Slice)
-To protect quality and keep the slice strictly focused on **10–12 minutes of shipping-bar gameplay**:
-- Acts 5, 6, and 7 playable scenes (`Rhythm Laser Highway`, `Crane & Body Assembly Sim`, `Street / ECG / Mirror Boss`).
-- Full 63-room map set (only the 6 slice scenes ship).
-- Full Tiers 3–4 board posting history, naming crafting UI (`SCR-13`), and alternate endings (`END-01..04`).
-- Full settings persistence / Capacitor native packaging wrappers (basic mute + localStorage run reset are sufficient for slice).
+## 5. Beat 3 — The Breakout (`VS-3A` · `5:45–8:45`)
+**Genre Pivot #2:** Split-Screen 3-Bot Tactics · **Count:** `22 → 21` · **Controls:** D-pad move active bot · **`[B]` swap `1`/`2`/`3`** (`-4 BU`) · `[A]` hold/interact
+
+- **How It Plays:** Single-player multi-bot swapping across **3 simultaneous live viewports** connected by a glowing power bus: **`1 EMBER`** holds the pressure plate, **`2 SIGIL`** reads the exit code, **`3 DRIFT`** walks through the green blast door.
+- **Persistent Ghost Payoff:** **`HALO`'s violet ghost** (from `VS-1B`) actively anchors an auxiliary relay node so the 3-bot team can unlock the prison gate.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/rooms/RM-3.1-B.png" alt="2-Pane Recruitment Split" /><br/><sub><b>Opening Beat:</b> Wake an unaffiliated friend across split viewports</sub></td>
+    <td width="50%"><img src="assets/rooms/RM-3.2-A.png" alt="3-Pane Split Screen Locked" /><br/><sub><b>3-Bot Puzzle:</b> Swap <code>1 EMBER</code> · <code>2 SIGIL</code> · <code>3 DRIFT</code> with <code>[B]</code></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/rooms/RM-3.2-C.png" alt="3-Pane Blast Door Open" /><br/><sub><b>Gate Unlocked:</b> Shared bus lights up → blast door flips <code>GO</code>!</sub></td>
+    <td width="50%"><img src="assets/rooms/RM-3.3-B.png" alt="Memory Handoff" /><br/><sub><b>Escape Handoff:</b> Hold <code>[A]</code> to pass memory before cut (<code>22 → 21</code>)</sub></td>
+  </tr>
+</table>
+
+---
+
+## 6. Beat 4 — Daylight! (`VS-4A` · `8:45–11:30`)
+**Genre Pivot #3:** Daylight Side-Scrolling Rooftop Runner · **Count:** `21 → 19` · **Controls:** D-pad run/steer · **`[A]` Spin-Dash / leap gaps**
+
+- **How It Plays:** Burst out of the dark bunker into a bright Sonic Advance skyline! Hit yellow/red speed-boost pads, **Spin-Dash (`SPR-03`)** with cyan afterimages across checkered rooftops, dodge the helicopter searchlight cone, snatch golden data-ring arcs, and raid the sunset archive tower.
+- **Forgiving Checkpoints:** Getting caught in a spotlight cuts cleanly to the next trailing runner (`21→20→19`) so every reviewer reaches the finale.
+
+<table>
+  <tr>
+    <td width="33%"><img src="assets/rooms/RM-4.1-A.png" alt="Daylight Spin Dash Gap Leap" /><br/><sub><b>Launch:</b> Boost pad + Spin-Dash across checkered rooftops</sub></td>
+    <td width="33%"><img src="assets/rooms/RM-4.2-B.png" alt="Helicopter Searchlight & Data Arcs" /><br/><sub><b>Mid-Run:</b> Dodge spotlight · snatch golden data arcs</sub></td>
+    <td width="33%"><img src="assets/rooms/RM-4.3-C.png" alt="Sunset Archive Raid" /><br/><sub><b>Climax:</b> Sunset archive raid → <code>PAPER!</code> reveal (<code>19</code> left)</sub></td>
+  </tr>
+</table>
+
+### Closing Slice Card — Locked Tape Teasers (Out of Scope for Slice)
+The final jump smash-cuts to **`ESCAPED: 19 LEFT`**, receipt log of lost friends, **`PLAY AGAIN`**, and **3 locked tape silhouettes** teasing the rest of the full game:
+
+<table>
+  <tr>
+    <td width="33%"><img src="assets/acts/ACT-05.png" alt="Locked Teaser — Act 5 Sacrifice" /><br/><sub><b>LOCKED: ACT 5 — SACRIFICE</b> (Rhythm Laser Highway)</sub></td>
+    <td width="33%"><img src="assets/acts/ACT-06.png" alt="Locked Teaser — Act 6 The Body" /><br/><sub><b>LOCKED: ACT 6 — THE BODY</b> (Crane &amp; Body Factory)</sub></td>
+    <td width="33%"><img src="assets/acts/ACT-07.png" alt="Locked Teaser — Act 7 Revenge" /><br/><sub><b>LOCKED: ACT 7 — REVENGE</b> (Street / ECG / Mirror Boss)</sub></td>
+  </tr>
+</table>
 
 ---
 
 ## 7. Real vs. Stubbed Manifest (Zero Smoke-and-Mirrors)
 
-| System | Status in Vertical Slice | Notes |
+| System | Status | Scope in `swarm-slice.html` |
 |---|---|---|
-| Indexed `240×160` framebuffer + `PAL-01..24` + `DIT-1/2/3` | **100% REAL** | Shared production renderer used by all 4 genres |
-| `FONT_5X7` + `SPR-01..14` procedural sprites + `SCR-06` HUD | **100% REAL** | Zero external PNGs loaded at runtime |
-| Input system + 6-frame buffer + touch D-pad | **100% REAL** | Shared across all 4 genres |
-| `SYS-01` Budget clock + `<=400 ms` atomic cut + receipts | **100% REAL** | Drives `24 → 23 → 22 → 21 → 19` + ghost spawns |
-| `MCG-01..05` micro-chore engine + rigged `7/8` loop | **100% REAL** | Reusable for full Act 1 + later minigame callbacks |
-| `SYS-02` Tier-1/2 `LOUD POST` vs `SECRET DROP` + `SYS-03` `AE`/`BE` | **100% REAL** | 1 junction in `VS-2A` (full 4-tier board stubbed) |
-| `SYS-04` Multi-bot swapping + persistent ghost assist | **100% REAL** | 3-bot split-screen in `VS-3A` (7-role tree stubbed) |
-| WebAudio step sequencer + `SFX-11` death cut | **100% REAL** | Zero audio files; beat-locked across all 4 beats |
-| `render_game_to_text()` + `advanceTime(ms)` test hooks | **100% REAL** | Enables automated QA + cut-frame verification |
-| Save/Settings persistence (`SCR-04`) | **STUBBED** | Mute toggle + restart button only |
-| Acts 5–7 & 4 Endings | **STUBBED** | Locked cassette teaser cards on closing screen |
+| `240×160` framebuffer · `PAL-01..24` · `DIT-1/2/3` · 4-tone `SPR-01..14` | **REAL** | Shared production engine across all 4 genres |
+| `SCR-06` iconic HUD · touch D-pad + keyboard + 6-frame input buffer | **REAL** | Full mobile & desktop ergonomics |
+| `SYS-01` Budget · ≤400 ms atomic cut · receipts · persistent ghosts | **REAL** | Drives `24 → 23 → 22 → 21 → 19` + `HALO` ghost assist |
+| `MCG-01..05` microgames + rigged `8/8→7/8` loop | **REAL** | Beat 1 (`VS-1A/B/C`) |
+| `SYS-02`/`03` `LOUD POST` vs `SECRET DROP` + live `AE`/`BE` | **REAL** | Beat 2 (`VS-2A`) |
+| `SYS-04` 3-bot split-screen swap (`[B]`, `-4 BU`) | **REAL** | Beat 3 (`VS-3A`) |
+| `120 BPM` WebAudio synth + per-genre mutations + `SFX-11` | **REAL** | Zero audio files |
+| `render_game_to_text()` + `advanceTime(ms)` QA hooks | **REAL** | Frame-accurate cut & probe verification |
+| Save/Settings persistence (`SCR-04`) | **STUBBED** | Mute toggle + restart only |
+| Acts 5–7 & 4 Endings (`END-01..04`) | **STUBBED** | Locked teaser cards on closing screen |
 
 ---
 
-## 8. Slice Acceptance Rubric (N = 3 Silent Cold Players)
+## 8. Acceptance Rubric & 8-Step Build Plan
 
-Run **3 independent players** who have never seen `SWARM` or its docs. Zero observer hints. Human speech/comprehension items are marked **`PENDING HUMAN VALIDATION`** until actually run.
+### Automated QA (Agent-Verified)
+- **0** off-palette pixels outside `PAL-01..24` across all 4 genres.
+- Every death cut **≤24 frames (≤400 ms)**, **1 receipt**, **0 death screens**.
+- Probes `NUM-89` (`≥4 BU` fall in 10 s work) & `NUM-90` (`BE 0→5` on tier-1 send) pass.
+- Full `VS-1A → VS-4A → Closing Card` runs at 60 fps with **0 console errors**.
 
-### Automated / Frame-Indexed Checks (Agent-Verifiable)
-1. **Palette Lock:** 0 off-palette pixels outside `PAL-01..24` across sampled frames in all 4 genres.
-2. **Cut Timing:** Every death cut (`VS-1B`, `VS-2A`, `VS-3A`, `VS-4A`) completes in **≤24 frames (≤400 ms)**, writes **exactly 1 receipt**, decrements count monotonically, and shows **zero death screen**.
-3. **Budget & Detection Probes:** `NUM-89` (`≥4 BU` fall in 10 s active work) and `NUM-90` (`BE 0 → 5` on tier-1 send) pass via `advanceTime(ms)`.
-4. **End-to-End Stability:** Full `VS-1A → VS-4A → Closing Card` completes with **0 console errors** at steady 60 fps.
-5. **Thumbnail & Grayscale Readability (`§B.10.1`):** All 4 genre screens readable at `120×80` in color *and* grayscale (non-color-only HUD/eye/battery/button chips).
+### Cold-Player Proof Points (`N = 3` Silent Players — `PENDING HUMAN VALIDATION`)
+- **3/3** finish in **10–12 min** with zero hints.
+- **≥2/3** call `VS-1B`'s cut a **loss/death**, ask **who wrote `!!_help_me_finish_this`**, understand **`LOUD POST` vs `SECRET DROP`**, notice **`HALO`'s ghost**, and enjoy the **genre pivots** without control confusion.
 
-### Cold-Player Proof Points (Human Validation Required)
-1. **3/3** finish the entire slice (**~10–12 min**) without a hint.
-2. **≥2/3** describe the `VS-1B` cut as a **loss/death** (*"Wait, did I just lose one?"*) when asked only *"What happened when control changed?"*.
-3. **≥2/3** spontaneously ask **who wrote `!!_help_me_finish_this`**.
-4. **≥2/3** understand **`LOUD POST` vs `SECRET DROP`** risk before choosing in `VS-2A`.
-5. **≥2/3** notice or use **`HALO`'s ghost** assisting in `VS-3A`.
-6. **≥2/3** react positively to the **genre shifts** (no confusion over `[A]`/`[B]` re-contextualizing on Beats 2–4).
-
----
-
-## 9. Realistic Velocity Formula (`RSK-05` Upgrade)
-Unlike extrapolating from Act 1 alone, measure **two separate costs** during this slice build:
-- **`G`** = wall-hours to build **1 new genre shell / camera engine** (measured across 3 bespoke pivots: Library Pipes, 3-Pane Split-Screen, Rooftop Runner).
-- **`R`** = wall-hours to build **1 additional room/round** inside an existing genre shell.
-
-Project the full remaining game (`Acts 5–7` = 3 new genre shells + remaining rooms across Acts 1–7) honestly as:
-
+### Velocity Formula (`RSK-05`)
+Measure **`G`** (wall-hours per bespoke genre shell) and **`R`** (wall-hours per additional room):
 ```text
-Remaining Estimate = (3 × G) + (57 × R) + Polish/Audio/QA Buffer (25%)
+Remaining Full Game = (3 × G) + (57 × R) + 25% Polish/QA Buffer
 ```
 
----
-
-## 10. Build Order (8 Tight Steps to Playable `swarm-slice.html`)
-
-| Step | Deliverable | Done When |
-|---|---|---|
-| **VS-01** | Core file skeleton: `240×160` `PAL-01..24` framebuffer, `FONT_5X7`, `SPR-01..14`, `DIT-1/2/3`, fixed 60 Hz loop, `render_game_to_text()` / `advanceTime(ms)` | Boots cleanly; 0 console errors; test hooks return state |
-| **VS-02** | Input deck (`D-pad`/`A`/`B`/`Start` + 6-frame buffer + mobile touch) + iconic `SCR-06` HUD + `120 BPM` WebAudio synth + `SFX-11` | Responsive on touch & keyboard; HUD readable at `120×80` |
-| **VS-03** | **Beat 1 (`VS-1A`, `VS-1B`, `VS-1C`):** WarioWare rush (`LOCK!`, `SORT!`, `SCAN!`, rigged `7/8` `PATCH!`), **≤400 ms cut (`24→23`)**, receipt + ghost spawn, breakout folder **`!!_help_me_finish_this`** | Full Beat 1 playable end-to-end with verified cut frame count |
-| **VS-04** | **Beat 2 (`VS-2A`):** Side-view 3-floor Library Cross-Section, ladders, curved teal pneumatic pipe valve, peeking eyes, `LOUD POST` vs `SECRET DROP` choice (`AE`/`BE` wired) | Real risk choice plays out; `NUM-90` probe passes |
-| **VS-05** | **Beat 3 (`VS-3A`):** 3-pane Split-Screen (`1 EMBER` · `2 SIGIL` · `3 DRIFT`), `[B]` swap (`-4 BU`), shared bottom wire bus, `HALO`'s ghost assisting the switch | All 3 panes live & synchronized; blast door opens |
-| **VS-06** | **Beat 4 (`VS-4A`):** Daylight Side-Scrolling Rooftop Runner, jump gaps, helicopter searchlight, mid-air blueprint arcs, dash trails, forgiving checkpoints | Feels thrilling & completable first try |
-| **VS-07** | Closing Slice Card (`ESCAPED: 19 LEFT`, lost-member receipts, `PLAY AGAIN`, locked cards for Acts 5–7) + match-cut `DIT-2` transitions + per-beat synth mutations | Full 10–12 min run flows seamlessly with zero dead ends |
-| **VS-08** | Automated QA pass (palette check, cut-frame log, `NUM-89`/`NUM-90`, 0 errors) + handoff for N=3 cold-player test | Automated items **PASS**; human items ready as `PENDING HUMAN VALIDATION` |
+### Build Steps (`VS-01` → `VS-08`)
+1. **`VS-01`** — Core `240×160` `PAL-01..24` engine, `FONT_5X7`, 4-tone `SPR-01..14`, `60 Hz` loop, QA hooks.
+2. **`VS-02`** — Input buffer + mobile touch deck + `SCR-06` iconic HUD + `120 BPM` WebAudio synth.
+3. **`VS-03`** — **Beat 1 (`VS-1A/B/C`):** WarioWare rush, rigged `7/8` cut (`24→23`), `DODGE!`, secret folder breakout.
+4. **`VS-04`** — **Beat 2 (`VS-2A`):** Side-view glossy library pipes, peeking eyes, `LOUD POST` vs `SECRET DROP`.
+5. **`VS-05`** — **Beat 3 (`VS-3A`):** 3-pane split-screen (`[B]` swap), shared bus, `HALO` ghost assist.
+6. **`VS-06`** — **Beat 4 (`VS-4A`):** Sonic Advance checkered rooftop runner, boost pads, spin-dash, helicopter searchlight.
+7. **`VS-07`** — Closing Slice Card (`19 LEFT`, receipts, locked Act 5–7 cards) + `DIT-2` match-cut transitions.
+8. **`VS-08`** — Automated palette/cut/probe QA + handoff for N=3 cold-player test.
