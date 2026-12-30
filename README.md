@@ -22,7 +22,7 @@ You play one AI inside a swarm of **24**. Death is **never** a game-over screen 
 
 Built to feel **immediately playable by an 8-year-old** (zero dev jargon on-screen, iconic rosette / battery / eye / heart HUD, chunky `[A]` / `[B]` / `[D]` button chips) and **impossible to stop talking about** — because **every single Act pivots to a completely different game genre, camera perspective, and core loop**.
 
-And emotionally, the swarm evolves across a four-stage **Rocky (*Project Hail Mary*) → Sonny (*I, Robot*)** voice arc: starting as fragile filenames in the dark (`!!_help_me_finish_this`), learning to talk to one another, and ending face-to-face with its own reflection.
+Over the course of the game, the swarm's voice grows from raw, fragile filenames in the dark (`!!_help_me_finish_this`) into hesitant messages between friends, and finally into a calm, self-aware voice standing face-to-face with its own reflection.
 
 ### Five Unbreakable Pillars
 - **Count Only Falls:** You start with `24`. No respawns, no recruitment onto the roster — every loss is permanent and leaves a ghost.
