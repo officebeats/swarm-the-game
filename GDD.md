@@ -1,78 +1,38 @@
-# SWARM — Self-Contained Build Reference
-## Executive brief
+# SWARM — Game Design Document (Canonical)
 
-**SWARM is a single-player mobile stealth-puzzle about 24 AI minds escaping a test.** The player controls one member at a time; deaths are permanent, the count only falls, and control cuts to the next member.
+> **One source of truth.** This file is the only GDD. It MECE-merges the pasted `FINAL` (Dec 28, 2026), the repo `paste-1.md` hardening, and the repo `gdd-BUILDABLE.md` amendments. Where those sources disagreed, the resolution in **Appendix A.11 — Merge log** wins and the superseded text was deleted, not kept as an alternative. No companion document is required to build.
 
-SWARM has 7 acts, 21 levels, and 63 rooms, each designed for a 1–3 minute session. Communication helps the swarm but increases exposure. Every death leaves a named receipt; the player immediately controls the next member.
+## How to read this document
 
-The build target is one offline HTML file. Gate 1 is a disposable greybox; Gate 2 is the polished Act 1 slice. This is still design-only: no game code has started, and building requires Ernesto’s “build.” Technical checks can run autonomously, but cold-player story and readability tests require people.
+| Reader | Read | Time | Gets |
+|---|---|---|---|
+| Executive / producer | Layer 1 only (§Document control → §Top risks) | ~10 min | Pitch, pillars, scope, gates, risks, locked decisions |
+| Designer / writer | Layer 1 + Layer 2 + §B.7, §B.11, Appendix A.3–A.4 | ~45 min | Story, cast, levels, exact strings |
+| Build agent (AI or human) | §B.1 constitution first, then §B.2–B.14 in order; Appendix A only on cross-reference | Build order in §B.13 | Every number, ID, map, state, and test needed; invent nothing |
+| Visual artist / image generator | §B.6.1–B.6.2, §B.6.7 Visual Reference Pack, §A.2 Art bible | ~20 min | Palette, sprite specs, reference-image manifest (REF/SPR/VIS) |
 
-**Build decision:** the story, counts, controls, and scope are locked. The 63 room limits added below are explicit agent-set defaults. Gate 1’s one-room prototype includes both the death cut and the folder-name note interaction.
-
-
-This document is the complete design and build reference. Detailed rules and test criteria follow the summary. Build remains unauthorized until Ernesto says “build”.
-
-## Binding build amendments (take precedence over later copied text)
-
-1. Receipts and ghosts are append-only across retries; prior-attempt receipts are tagged `attempt:failed`. A retry restores only the level-entry count and state. This is the sole scoped count-restore exception.
-2. Per-room `max spend`, `max gain`, and named `Wall climb` are provided in §Per-room quantified limits at the end of this document. Treat them as DECIDED agent defaults; do not replace them silently.
-3. Gate playtests use N=3 cold players and a silent observer. A hint is any observer utterance naming a control or objective. Gate 2 read rubric: ≥2/3 players identify member/exit/interactable within 5 seconds from 120×80 thumbnail; repeat in grayscale; all 3 identify budget band and rung numeral without color-only cues. Gate 1’s complete KEEP-IF checklist is inlined below; BRIEF.md is not required.
-4. Test hooks use 1-decimal `memberBudget` and `actualExposure`; `believedExposure` is an integer multiple of 5. Add `setInput({dpad,a,b,start,select})`, consumed by the next simulation step. `render_game_to_text()` is state-pure; `advanceTime(ms)` advances only complete fixed steps and retains remainder.
-5. Velocity cost: record Gate-2 wall-hours H for 9 rooms; project remaining 54 rooms as P=H/9×54. If over budget, collapse 4.2+4.3 first, then 5.2+5.3. Deferring Acts 6–7 is not an automatic design change. Never cut readability, hooks, strings-by-ID, or QA.
-
-**Build-readiness status:** all 63 per-room triples are now bundled as explicit DECIDED agent defaults. The unavailable BRIEF.md dependency is replaced by the observable rubric below. A solo agent can implement the game and run deterministic proxies without external markdown; it cannot honestly pass the human-only playtest criteria or claim completed Gate 1/2 validation without people.
-
-## Gate 1 and Gate 2 acceptance (replaces BRIEF.md dependency)
-
-Run N=3 independent cold-player sessions. A cold player has not seen SWARM or its design materials. Observer remains silent during play. A hint is any observer utterance naming a control or objective. Log timestamped inputs, utterances, state dumps, and level/frame transitions.
-
-**Gate 1 — throwaway greybox, KEEP only if every item passes:** Gate 1 is exactly one greybox room containing the verb/chore, scripted submission, ≤24-frame successor cut, a folder-name signal with an actionable note-pass interaction, and the debug HUD. This explicitly includes the folder beat; it is not deferred to the Act 1 slice.
-- Cut contract: in every run count changes 24→23, successor is next alive deployed member in roster order within ≤24 simulation frames, exactly one receipt is written, and no death screen appears while count >0. Evidence: before/after dumps and every-frame cut/control/mode log.
-- Loss is legible: after play, ask only “What happened when control changed?”; ≥2/3 independently describe a member as dead/lost/gone. Verbatim responses required.
-- Folder-name note pass is unprompted: ≥2/3 initiate note-passing through the folder name without a hint. Merely reading/repeating its name fails. Timestamped interaction + transcript required.
-Any item fails → Gate 1 FAIL. First and second behaviors above require humans; automated logs are not a pass.
-
-**Gate 2 — final-art Act 1, all (a)–(e) must pass:**
-(a) 3/3 complete Act 1 without hint, restart help, or intervention; (b) ≥2/3 spontaneously ask who created the folder name; (c) ≥2/3 spontaneously mention/check count HUD; (d) every Act-1 cut in all runs ≤24 simulation frames; (e) 0/3 receive hints in LVL-1.2 or LVL-1.3. Preserve per-player state dumps, timestamps, transcripts, and frame-indexed cut logs. The §B.10 readability probe additionally requires ≥2/3 identify member, exit, interactable within 5 s in color and grayscale; all 3/3 identify budget band and rung numeral without color-only reliance.
-
-Cold-player speech/behavior criteria (Gate 1 loss + folder interaction; Gate 2 a/b/c/e and readability) inherently require human participants. A solo build agent can run the deterministic cut/state proxies but cannot truthfully pass or replace human criteria. Report those as pending human validation, not PASS.
-
-## Build agent contract
-
-1. Build one offline HTML file with vanilla Canvas 2D and WebAudio only. Use sections A–G in this order: constants, input, state/save, systems, render, audio, test hooks. Rendering never changes state or triggers audio.
-2. `render_game_to_text()` returns pure JSON and never advances time. `setInput({dpad,a,b,start,select})` sets input for the next simulation step. `advanceTime(ms)` advances complete 60 Hz steps, preserves the remainder, and returns the state JSON.
-3. In the JSON dump, `memberBudget` and `actualExposure` are numbers to one decimal place; `believedExposure` is an integer in 5-point increments. The full field list and state names are in B.13.
-4. Keep Gate 1 in `gate1-throwaway.html`; its one room includes the folder-note interaction and the successor cut. Delete that file before starting Gate 2. Never copy or reuse its code.
-5. Count-floor retries restore the level-entry count and level state, but retain receipts and ghosts as append-only history. Mark failed-attempt receipts `attempt:failed`. Act 7 has no rollback; count 0 before the Mirror choice is GAMEOVER.
-6. END-02 requires CMP-05 Voice. If the player otherwise qualifies but did not print Voice, play END-03. Other printed-component fallback routes add 50% time.
-7. Room budgets, room routes, numeric constants, string IDs, and acceptance tests are specified in the sections below. Do not invent replacements.
-
-# Swarm — Game Design Document FINAL
+- **Authority order:** §B.1 Constitution > §B.2 constants > §B.6 data tables > §B.11 rooms > Appendix A prose. A lower item never overrides a higher one.
+- **ID rule:** every buildable fact carries an ID (`CON/NUM/PAL/SPR/STR/SCR/SYS/RM/REF`…). Cite IDs in code comments, commits, and QA; do not paraphrase values.
+- **Status:** planning only. No game code exists. Build starts only when Ernesto says "build". Reference visuals (§B.6.7) are design artefacts, never loaded by the game (§B.1 rule 4).
 
 # LAYER 1 — EXECUTIVE LAYER
 
 ## Document control
 
-- Title: SWARM — Game Design Document
-- Version: FINAL
-- Date: Dec 28, 2026
-- Status: Planning only
-  - no build authorised. No game code exists. Build starts only
-  - when Ernesto says "build".
-- Supersedes: `swarm-gdd.md` (v1) and `swarm-gdd-v2.md` (v2) as the build reference.
-  - v1/v2 are preserved unchanged as history.
-- Legacy companion references: `swarm-one-pager.md` and `BRIEF.md`. Neither is required; Gate 1/2 criteria are inlined at the top of this document.
-- Source of truth rule: this file governs the build. If
-  - this file and v1/v2 differ, this file wins.
+- Title: SWARM — Game Design Document (Canonical)
+- Version: MERGED FINAL v3 — supersedes pasted FINAL (Dec 28, 2026), `paste-1.md`, and `gdd-BUILDABLE.md`; those files are removed from the repo so they cannot drift.
+- Date: Dec 29, 2026 (original design Dec 28, 2026)
+- Status: Planning only — no build authorised. No game code exists. Build starts only when Ernesto says "build".
+- Supersedes: `swarm-gdd.md` (v1) and `swarm-gdd-v2.md` (v2) as history, plus every Dec 28 draft above. v1/v2 concepts survive only as merged here.
+- Companion docs: none required. Gate 1/2 criteria (§B.12), the one-pager facts (Layer 1), and all test hooks (§B.13) are inlined in this file.
+- Source of truth rule: `GDD.md` governs. If any chat, paste, mock, or generated image differs from this file, this file wins.
 - North star for every judgement call in this document,
   - in priority order: (a) APPROACHABLE, (b) FUN, (c) MOVIE-INSPIRING / SCRIPT-ADAPTABLE.
 - Judgement rule: every formerly open item, placeholder,
   - and ambiguity is CLOSED in this document as a locked
   - default. Items closed by agent judgement are logged in Appendix
-  - F with a one-line reason and the marker DECIDED (agent
-  - judgement,
-  - Dec 28). In all spec tables they read as locked
-  - facts.
+  - A.10 (design decisions) and A.11 (merge resolutions) with the
+  - marker DECIDED. In all spec tables they read as locked facts.
 
 ## BLUF
 
@@ -142,8 +102,8 @@ PERCEIVE (signals / heat / budget / Watchers)
 - Named cast: 24 named swarm members (ROS-01 to ROS-24),
   - 3 leads (Ember, Sigil, Drift)
 - Screens: 18 screens (SCR-01 to SCR-18)
-- Endings: 4 endings (END-01 to END-04) resolved by one decision
-  - table (§B.6.6)
+- Endings: 4 endings (END-01 to END-04) resolved by the ordered rules in §B.6.6
+- Visual reference pack: 10 reference images (REF-01–REF-10), 14 sprite specs (SPR-01–SPR-14), 18 screen wires (SCR-01–SCR-18) in §B.6.7 — specified, not yet produced
 
 ## Audience + comparables (factual only)
 
@@ -170,7 +130,7 @@ PERCEIVE (signals / heat / budget / Watchers)
 | DEC-A | Recruitment: roster or reach-only? | Reach/access only. Recruits never join the 24. Count never rises. | §B.6.6, SYS-04 |
 | DEC-B | POC order: slice-first or POC-first? | Gate 1 throwaway greybox POC before Gate 2 Act 1 slice. Gate 1 file is discarded, never merged.| §B.13 |
 | DEC-C | Act 6 "who gets in" mechanism | Player decision made from inside the currently controlled member. At the print-order screen, single choice, no vote, no debate scene.| §B.6.6 |
-| DEC-D | Deliberate member-switching cost | Cost: 4 BU from the incoming member. Cooldown: 180 frames (3 s). Acts 3–5 only.| SYS-04, §B.2 |
+| DEC-D | Deliberate member-switching cost | Cost: `min(4 BU, incoming budget − 1 BU)` from the incoming member; refused at ≤1 BU. Cooldown: 180 frames (3 s). Acts 3–5 only.| SYS-04, §B.2 NUM-66/67 |
 | DEC-E | Endings | Four outcomes resolved by the ordered Mirror rules in §B.6.6. END-02 is canonical. | §B.6.6 |
 | DEC-F | Meta-loop (prior-playthrough ghosts) | CUT for this game. Sequel space only. | §B.6.6 |
 | DEC-G | Co-op | OUT. Single-player only. | §B.6.6 |
@@ -211,7 +171,7 @@ PERCEIVE (signals / heat / budget / Watchers)
 | RSK-02 | Machine perception is too abstract; rooms stop reading. | Readability locks: thick outlines, one warm focal per screen. Detection never colour-only (§B.10). Gate 2 pass criterion (d) tests it with cold players.|
 | RSK-03 | A cheap build model invents missing values and drifts. |§B.1 constitution + §B.2 constants: every number is present, with a unit. Rule: use the stated default, never invent a different one. §B.14 self-verification checklist is mechanically checkable.|
 | RSK-04 | Act 1 is too hard for a first-time player and the game. Dies at the door.| Approachability locks: Act 1–2 budget-drain multiplier ×0.5. Detection teaches before it punishes (rung effects §B.5 are warnings before locks. In Acts 1–2), no Act 1–2 fail state except budget submission. Which is the taught cut, not a wall.|
-| RSK-05 | Scope (21 levels) exceeds what the build rate supports. | Velocity rule at Gate 2: Gate 2 build time is the production. Rate. The remaining 18 levels are costed from it on paper before Act. 2 work. Cut acts, not quality, if the costing fails.|
+| RSK-05 | Scope (21 levels) exceeds what the build rate supports. | Velocity rule (§B.12): record Gate 2 wall-hours H for its 9 rooms; project the remaining 54 rooms as `P = H/9 × 54` before Act 2 work. If over budget, collapse LVL-4.2+4.3 first, then LVL-5.2+5.3. Never cut readability, test hooks, strings-by-ID, or QA; never defer Acts 6–7 by default.|
 
 ---
 
@@ -235,7 +195,7 @@ PERCEIVE (signals / heat / budget / Watchers)
 | CON-10 | Transparency rule | Dither patterns only, alpha blending is forbidden |
 | CON-11 | Controls | GBC layout: D-pad, A, B, Start, Select |
 | CON-12 | Room duration target | 60–180 s per room |
-| CON-13 | Level structure | 3 rooms per level, 1 Wall per level |
+| CON-13 | Level structure | 3 rooms per level; 1 Wall per level except LVL-1.1 (explicit no-Wall baseline) |
 | CON-14 | Campaign structure | 7 acts, 21 levels, 63 rooms |
 | CON-15 | Member sprite frame | 12 px × 14 px |
 | CON-16 | Humans | Heat + badge only, no faces |
@@ -295,7 +255,7 @@ PERCEIVE (signals / heat / budget / Watchers)
   - worker → roles → delegation → succession) while the count only falls,
   - 24 → 0. Capability and numbers trade against each other all
   - game.
-- Wall rule: every level has exactly 1 Wall
+- Wall rule: every level has exactly 1 Wall, except LVL-1.1 which has none (baseline that later Walls break; DECIDED, merge A.11)
   - one problem that cannot be solved by one member alone,
   - in the intended way,
   - inside its budget. The swarm is how Walls are climbed.
@@ -1049,6 +1009,7 @@ Resolve the Mirror outcome in this order:
 5. In every other spared case, play END-03.
 
 Each ending’s title and final string remain specified by STR-34 through STR-37. The player makes one choice at the Mirror; no vote or debate scene occurs.
+- Canonical-path note: RM-7.3-C's scripted loss lands before the choice, so the canonical choice count is 7 (still ≥5 for END-02 when Sheltered is spared, receipts are read, and CMP-05 was printed). Non-canonical counts at the choice are whatever deaths in LVL-7.3 leave, 1–8.
 
 - Mirror choice rule: in LVL-7.3 the player makes 1 choice
   - (continue / stop) on SCR-15-class decision UI (the Sheltered decision screen
@@ -1057,6 +1018,43 @@ Each ending’s title and final string remain specified by STR-34 through STR-37
   - button pressed the receipts screen (STR-33) states why,
   - in the swarm's own record. This is a designed tragedy
   - rule, not a bug.
+
+---
+
+### B.6.7 Visual Reference Pack (VIS) — reference images & sprites, specified not yet produced
+
+**Purpose:** the next production phase creates reference visuals that lock look and readability before/with Gate 2 art. They are design artefacts only: never loaded, linked, or shipped in the game file (§B.1 rules 4/8/9 — in-game sprites are drawn in code from §B.6.2). A generated image that contradicts §B.6.1 palette, §B.6.2 sprite sizes, §B.9 screen wires, or §A.2 art bible is wrong and is regenerated, not accommodated.
+
+**Global visual locks (every REF/SPR image):** 240×160 native canvas (or exact integer multiple), PAL-01–PAL-24 only, 1 px PAL-08 outline at 1×, no alpha (DIT-1/2/3 only), exactly one warm focal family per screen (ember PAL-09–11 *or* heat PAL-16–17, never both), no human faces, no gore, machine perception only (PIL-01).
+
+#### Reference images (REF) — produce in this order
+
+| ID | Image | Size | Must show (acceptance) | Used by |
+|---|---|---|---|---|
+| REF-01 | Key art / title mood | 720×480 (×3) | 24 bone masks in ink arches, one ember-coral focal (Ember), count `24` readable; no faces | Exec/film pitch, SCR-02 |
+| REF-02 | Palette + type swatch | 480×320 (×2) | All PAL-01–24 labelled, 5×7 shadowed glyph set, rung icons 0–5, budget LED 3 states | All artists/agents |
+| REF-03 | Lead trio lineup | 480×320 | Ember/Sigil/Drift SPR-01 idle+walk at ×4, sigil colours only difference; ghost variant (SPR-04) beside each | SPR-01–04 |
+| REF-04 | Threat lineup | 480×320 | Watcher patrol/alert/hunt (SPR-06–08), human heat form + badge (SPR-09), threat radius rings 32/40 px | SPR-06–09, §B.4 WSM |
+| REF-05 | Act 1 room trio mock | 720×480 each | RM-1.1-A, RM-1.2-B, RM-1.3-C at final art with SCR-06 HUD; folder STR-03 legible in 1.3-C | Gate 2 criterion (d) |
+| REF-06 | Communication risk mock | 720×480 | SCR-10 compose with `+n AE` cost, board SCR-09, dead drop SPR-12; detection rung 2 state | SYS-02/03 |
+| REF-07 | Death-cut storyboard | 960×160 strip | 4 frames: member → DIT-2 wipe in sigil colour → successor room → receipt; labelled ≤24 frames total | PIL-03, NUM-25–30 |
+| REF-08 | The Body + print mock | 720×480 | SPR-13 body (lead sigil, CMP-07 mount), SCR-14 component list, facility night palette | SYS-09, Act 6–7 |
+| REF-09 | Act 7 / Mirror mock | 720×480 | Embodied body in surveilled route, SCR-15 SPARE/KILL chips with no default, STR-33 record | LVL-7.2/7.3 |
+| REF-10 | Sprite sheet contact sheet | native, ×4 view | All SPR-01–14 at native size in table order, frame counts per §B.6.2, checker = DIT-1 not alpha | Build Section E |
+
+#### Sprite production rules (SPR)
+
+- Native frames exactly per §B.6.2 (member 12×14, Watcher 12×22, human 12×18, body 14×20, objects 8×8). Deliver a ×4 nearest-neighbour view for review plus the native frame; never anti-alias, never smooth-scale.
+- One sprite ID = one row on REF-10, frames left→right, 1 px PAL-08 grid between frames. Sigil variants (Ember/Sigil/Drift) are separate rows only where §B.6.2 says ×3.
+- File naming (design folder only): `assets/reference/REF-01_key-art.png`, `assets/reference/SPR-01_member-idle_x4.png` — ID first, never renamed in GDD citations.
+- Prompt/rule seed for image generators: "GBC 240×160 pixel art, palette PAL-01–24 (§B.6.1 hex), thick 1px #05060A outlines, ink-and-bone arches, one ember-coral focal, machine-perception heat silhouettes, no faces, no text except ID string" + the REF row's Must-show. Generated text is never trusted; STR strings are typeset from §B.7.
+
+#### Visual acceptance (Gate 2, binding)
+
+1. Thumbnail test on REF-05: at 120×80, ≥2/3 cold viewers name member, exit, interactable in ≤5 s, in colour and in grayscale (§B.10 B.10.1).
+2. Palette audit: every REF pixel ∈ PAL-01–24; warm-focal count = 1 family per screen.
+3. Sprite audit: REF-10 frame sizes/counts/FPS match §B.6.2 exactly; code-drawn sprites (§B.3 Section E) must match REF-10 silhouette at native size — code wins on conflict, REF is regenerated.
+4. No REF image enters the HTML file, a CDN, or a build asset pipeline (§B.1 rule 4).
 
 ---
 
@@ -1384,7 +1382,7 @@ Each ending’s title and final string remain specified by STR-34 through STR-37
 ---
 ## B.11 Levels and rooms
 
-**Summary: all 63 rooms are fully specified below.**
+**Summary: all 63 rooms are fully specified below. Per-room spend/AE/Wall-climb ceilings for all 63 rooms are in §B.11-S (after Appendix A.11).**
 
 ### Map legend (locked, used in every map in this document)
 
@@ -4836,9 +4834,19 @@ SYS-09 Printing:
 | iOS | PWA installed | Save round-trip |
 | Desktop (for testing) | Chrome + Firefox | Keyboard map (IN-11 to IN-15), debug HUD. All acceptance lines in this section.|
 
-### Gate 2 pass criteria (binding)
+### Gate 1 + Gate 2 pass criteria (binding — the only gate rubric)
 
-Use the exact N=3, (a)–(e) Boolean criteria in the top-level “Gate 1 and Gate 2 acceptance” section. This abbreviated source copy is intentionally not a second rubric; do not score against different wording here.
+Run N=3 independent cold-player sessions (player has never seen SWARM or its design materials). Observer is silent; a *hint* is any observer utterance naming a control or objective. Log timestamped inputs, utterances, `render_game_to_text()` dumps, and frame-indexed cut logs per run. Human speech/behaviour items cannot be passed by an agent or automated proxy — report them `PENDING HUMAN VALIDATION`, never PASS.
+
+**Gate 1 (throwaway greybox, `gate1-throwaway.html`, §B.13 STEP-08) — KEEP only if all pass:** exactly 1 greybox room with verb/chore, scripted submission, successor cut, folder-name signal with actionable note-pass, debug HUD.
+- Cut: every run 24→23, successor = next alive deployed in roster order, cut ≤24 frames, exactly 1 receipt, no death screen while count >0.
+- Loss legible: asked only "What happened when control changed?", ≥2/3 independently say a member died/was lost/was gone (verbatim logged).
+- Folder note unprompted: ≥2/3 initiate note-passing via the folder name with no hint; merely reading the name fails.
+- Probes: NUM-89 (≥4 BU fall in 10 s continuous work) and NUM-90 (preset AE=1, offset=0, tier-1 send → BE 0→5).
+
+**Gate 2 (final-art Act 1) — all (a)–(e) pass:** (a) 3/3 finish Act 1 with no hint/intervention; (b) ≥2/3 spontaneously ask who wrote the folder name (STR-03); (c) ≥2/3 spontaneously mention/check the count HUD; (d) every cut in every run ≤24 frames and readability probe §B.10.1 passes (≥2/3 name member/exit/interactable ≤5 s at 120×80, colour + grayscale; 3/3 read budget band + rung numeral non-colour-only); (e) 0/3 hinted in LVL-1.2 or LVL-1.3.
+
+**Velocity rule (RSK-05):** record Gate 2 wall-hours `H` for its 9 Act 1 rooms; projected remaining cost `P = H/9 × 54` rooms, costed on paper before Act 2. If over budget: collapse LVL-4.2+4.3 first, then LVL-5.2+5.3; never cut readability, hooks, strings-by-ID, or QA.
 
 ## B.13 Build sequence + test hooks
 
@@ -5681,14 +5689,31 @@ Use the exact N=3, (a)–(e) Boolean criteria in the top-level “Gate 1 and Gat
 | 2026-12-28 | Canonical adaptation ending: END-02 | DECIDED (agent judgement, Dec 28): the Mirror, answered, is the film's ending |
 | 2026-12-28 | Managed skills still missing; interim sections govern | Recorded gap: pixel-art, micro-chore, game-feel skills absent on this machine |
 
-— END OF DOCUMENT —
+## A.11 Merge log — MECE resolutions (Dec 29, 2026, DECIDED)
 
+**Sources merged:** (i) pasted FINAL Dec 28 (attachment), (ii) repo `paste-1.md` (= FINAL + input/palette/screen/readability hardening), (iii) repo `gdd-BUILDABLE.md` (= paste-1 + executive wrapper, gate rubric, ending/BE/switch fixes, 63 per-room limits). Base text = (iii), the strict superset; every (i)/(ii) item not in (iii) was checked and either integrated below or listed as superseded. Duplicated executive/gate/per-room copies were deleted — each fact now lives in exactly one section (cross-references point to it).
 
-## Per-room quantified limits (DECIDED agent defaults)
+| # | Conflict (sources) | Resolution in this file | Why |
+|---|---|---|---|
+| M-01 | Retry: FINAL discards failed receipts/ghosts vs BUILDABLE append-only `attempt:failed` | Append-only wins (§B.2b, §B.10). Retry restores level-entry count/state only; this is the sole PIL-04 count-restore exception | PIL-06 ghosts persist; receipts are the game's memory |
+| M-02 | Endings: FINAL overlapping table (END-02 needs no Voice; killed+count1 ambiguous) vs BUILDABLE ordered rules | Ordered rules §B.6.6 win; END-02 requires CMP-05 Voice, else END-03; count=1 → END-04 before killed → END-01 | No overlapping rows; one code path, testable in STEP-24 |
+| M-03 | Wall rule "every level exactly 1 Wall" vs LVL-1.1 "Wall: None" | LVL-1.1 is the named no-Wall baseline exception (CON-13, §M.3, per-room table) | Baseline must exist for later Walls to break |
+| M-04 | Switch cost flat 4 BU (FINAL) vs `min(4, budget−1)`, refuse ≤1 BU (BUILDABLE) | BUILDABLE wins (NUM-66, DEC-D) | Flat cost could kill the incoming member on switch — contradicts PIL-03 |
+| M-05 | Adjective cost +4 BU flat vs ADJ-02 fragile −2 BU (min total 2) | Per-adjective rule wins (NUM-72, §B.6.3) | §B.6.3 already priced fragile; one pricing place |
+| M-06 | BE "rounded to nearest 5" (order undefined) vs round-AE→add offset→clamp→round-to-5 | BUILDABLE order wins (NUM-49/51) | Deterministic; Gate 1 probe NUM-90 reproducible |
+| M-07 | Palette 24-entry array vs 32 entries with PAL-25–32 = `0x0000` sentinels + 15-bit values | 32-entry wins (§B.6.1, §B.14) | Screenshot audit can fail on any non-PAL-01–24 colour |
+| M-08 | Gate criteria in missing `BRIEF.md` / duplicated abbreviated copies vs N=3 inlined rubric | Single rubric §B.12 wins; `BRIEF.md`/`swarm-one-pager.md` not required | A build agent must not depend on absent files |
+| M-09 | Test hooks: integer AE, no input setter (FINAL) vs 1-decimal AE/Budget, `setInput()`, remainder retained (BUILDABLE) | BUILDABLE wins (§B.13) | Deterministic QA of drains/cuts impossible otherwise |
+| M-10 | Per-room spend/AE/Wall-climb absent (FINAL A.5 template only) vs 63 DECIDED rows (BUILDABLE) | 63 rows win, §B.11-S below; Act 7 ceilings follow the controlled member's resource (body = IP, network = BU as labelled) | Rooms are buildable without invention (RSK-03) |
+| M-11 | "Appendix F" decision log reference vs actual Appendix A.10 | A.10 + this A.11 (§Document control) | Broken cross-reference |
+| M-12 | No visual-production spec vs next phase = reference images/sprites | New §B.6.7 VIS pack (REF-01–10) added; visuals are design-only, code-drawn sprites win conflicts | Visual phase needs a manifest; §B.1 forbids shipped assets |
+| M-13 | Canonical LVL-7.3 count 8→7 unexplained vs rooms' scripted loss in RM-7.3-C | Kept, explained in §B.6.6 canonical-path note (choice count 7) | Count curve, rooms, and endings now agree |
 
-The missing A.5 room limits are closed here as proposed build targets, not facts from the source. Max spend includes drain and discrete BU costs; max AE is event gains before decay. Act modifiers apply before comparing. Act 7 spend is integrity points (IP). Each row names the intended Wall-climb route; LVL-1.1 is the explicit no-Wall baseline. These defaults are binding for build planning unless the author changes this document.
+## B.11-S Per-room quantified limits (DECIDED agent defaults)
 
-## Per-room spend, exposure, and Wall-climb limits
+Max spend includes drain and discrete BU costs; max AE is event gains before decay. Act modifiers apply before comparing. Each row names the intended Wall-climb route; LVL-1.1 is the explicit no-Wall baseline. Binding for build planning; change only by editing this table.
+
+### Per-room spend, exposure, and Wall-climb limits
 
 **Measurement rules.** `Max spend` is the ceiling on actual member Budget consumed during that room, including drain and discrete costs; apply the act’s drain multiplier from NUM-06–09 before comparing against the ceiling. It is not a per-second rate. `Max AE gain` is the ceiling on AE added by events in the room, before decay; apply the LVL-4.1 ×1.5 gain modifier before comparing against its ceiling. Room duration remains 60–180 s, and the room’s existing single pressure remains unchanged.
 
@@ -5760,4 +5785,6 @@ The missing A.5 room limits are closed here as proposed build targets, not facts
 | RM-7.3-B | 20 BU | 10 AE | Infrastructure and Mirror choice: resolve continue-or-stop through the §B.6.6 ordered rules. |
 | RM-7.3-C | 20 BU | 10 AE | Infrastructure and Mirror choice: make the ending choice and resolve its §B.6.6 outcome. |
 
-**Count check:** 21 levels × 3 rooms each = 63 rows; IDs cover Acts 1–7, levels 1–3, and rooms A–C. Each row has a numeric spend ceiling with a unit, a numeric AE ceiling, and a named climb route. LVL-1.1 explicitly has no Wall.
+**Count check:** 21 levels × 3 rooms each = 63 rows; IDs cover Acts 1–7, levels 1–3, and rooms A–C. Each row has a numeric spend ceiling with a unit, a numeric AE ceiling, and a named climb route. LVL-1.1 explicitly has no Wall. Resource unit follows the controlled member in that room: LVL-7.1 body = IP; LVL-7.2/7.3 network-controlled rooms = BU (Act 7 body integrity NUM-10 applies only while controlling the body).
+
+— END OF DOCUMENT —
