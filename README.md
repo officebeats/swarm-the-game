@@ -8,7 +8,7 @@
 
 ![SWARM Key Art](assets/reference/REF-01_key-art.png)
 
-[GDD](GDD.md) · [Visual Reference](VISUAL-REFERENCE.md) · [PDF Deck](SWARM-Visual-Reference.pdf)
+[GDD](GDD.md) · [Vertical Slice GDD](VERTICAL-SLICE-GDD.md) · [Visual Reference](VISUAL-REFERENCE.md) · [PDF Deck](SWARM-Visual-Reference.pdf)
 
 </div>
 
@@ -107,6 +107,8 @@ There is no retry modal. When `BU == 0` or a threat catches you, `SWARM` execute
 ---
 
 ## Vertical Slice Scope & Build Gates
+
+> **Full standalone spec:** [VERTICAL-SLICE-GDD.md](VERTICAL-SLICE-GDD.md) — **The Prison Break Vertical Slice** (6 scenes across Acts 1–4, 4 distinct genre pivots, real vs. stubbed manifest, and 8-step build plan).
 
 We ship **proof before polish**, gated by two binding cold-player checkpoints (`N = 3` silent independent players, no hints):
 
