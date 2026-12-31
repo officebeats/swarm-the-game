@@ -142,11 +142,10 @@ We ship **proof before polish**, gated by two binding cold-player checkpoints (`
 
 | Milestone | Status | Output |
 |---|---|---|
-| **GDD v4 (One-Shot AI-Buildable Spec)** | Complete | [GDD.md](GDD.md) — 63 rooms, 115 constants, 75 strings, §B.6.9–B.6.10 locks |
-| **Visual Reference Pack v2 (7 Genres · 8yo Clarity)** | Complete | [SWARM-Visual-Reference.pdf](SWARM-Visual-Reference.pdf) · [VISUAL-REFERENCE.md](VISUAL-REFERENCE.md) · **121 PNGs** (`0` off-palette px across `28.1M` pixels) |
-| **Gate 1 — Throwaway Greybox POC** | Next | `gate1-throwaway.html` (timeboxed build + N=3 cold-player test) |
-| **Gate 2 — Act 1 Vertical Slice** | Planned | Final-art Act 1 (`RM-1.1-A`–`RM-1.3-C`) + WebAudio + velocity gate |
-| **Acts 2–7 Full Game** | Planned | Single-file HTML5 / PWA build across all 7 genres & 4 endings |
+| **GDD v4 (One-Shot AI-Buildable Spec)** | Complete | [GDD.md](GDD.md) — 63 rooms, 115 constants, 75 strings, §B.6.9–B.6.11 locks |
+| **Visual Reference Pack v2 (7 Genres · 8yo Clarity)** | Complete | [SWARM-Visual-Reference.pdf](SWARM-Visual-Reference.pdf) · [VISUAL-REFERENCE.md](VISUAL-REFERENCE.md) · **121 PNGs** (`0` off-palette px across `28.4M` pixels) |
+| **Prison Break Vertical Slice (Acts 1–4 · 4 Genres)** | Playable (Auto-QA Passed; Human Playtest Pending) | [swarm-slice.html](swarm-slice.html) · [VERTICAL-SLICE-GDD.md](VERTICAL-SLICE-GDD.md) — single-file HTML5 build (`0` console errors, `0` off-palette px) |
+| **Acts 5–7 Full Game** | Planned | Single-file HTML5 / PWA build across all 7 genres & 4 endings |
 
 ---
 
@@ -155,7 +154,10 @@ We ship **proof before polish**, gated by two binding cold-player checkpoints (`
 ```text
 swarm-the-game/
 ├── README.md                     # Game pitch, mechanics overview & vertical slice scope
-├── GDD.md                        # Canonical One-Shot AI-Buildable Spec (v4 + §B.6.9–B.6.10)
+├── swarm-slice.html              # Playable Prison Break Vertical Slice (single-file HTML5, 4 genres)
+├── VERTICAL-SLICE-GDD.md         # Standalone visual-first vertical slice spec (Acts 1–4)
+├── GDD.md                        # Canonical One-Shot AI-Buildable Spec (v4 + §B.6.9–B.6.11)
+├── AGENTS.md                     # Build guardrails, locked invariants & rejected ideas
 ├── VISUAL-REFERENCE.md           # Full markdown catalog linking all 121 PNG assets
 ├── SWARM-Visual-Reference.pdf    # Pitch & validation deck (7-genre matrix + QA scorecard)
 └── assets/
