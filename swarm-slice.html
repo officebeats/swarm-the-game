@@ -53,12 +53,19 @@
   }
   .btn:active, .btn.held { background: #2FD4C4; color: #05060A; box-shadow: inset 0 2px 0 #F5F7FA; }
   .btn-mid { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-  .btn-pill { padding: 6px 12px; font-size: 11px; min-width: 72px; }
+  .btn-pill { padding: 6px 10px; font-size: 11px; min-width: 70px; white-space: nowrap; }
   .ab-pad { display: flex; gap: 12px; align-items: center; }
   .btn-ab { width: 58px; height: 58px; border-radius: 50%; font-size: 18px; }
   .btn-a { background: #FF6B4A; color: #05060A; box-shadow: inset 0 3px 0 #FFB59E; }
   .btn-b { background: #F2B134; color: #05060A; box-shadow: inset 0 3px 0 #FFD23F; }
   .hint { font-size: 10px; color: #B8B2A4; text-align: center; }
+  @media (pointer: coarse), (max-width: 600px) {
+    #shell { justify-content: center; gap: 22px; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    #controls { width: min(372px, 96vw); padding: 10px 10px; }
+    .hint { display: none; }
+    .dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 3px; }
+    .btn-ab { width: 60px; height: 60px; font-size: 18px; }
+  }
   @media (min-width: 900px) and (pointer: fine) {
     .dpad { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); }
     .btn-ab { width: 46px; height: 46px; font-size: 15px; }
@@ -646,6 +653,8 @@ const S = {
   countFlash: 0,
   hitStop: 0,
   shake: 0,
+  shakeEnabled: true,
+  menuDebounce: 0,
   cutFrames: 0, lastCutDuration: 0, cutCallback: null,
   transFrames: 0, transNext: null,
   // Scene-local state
@@ -708,7 +717,7 @@ function loadScene(id) {
   if (id === "VS-1A") {
     S.beat = 1; S.memberName = "EMBER"; S.memberPal = 8; S.budget = 114;
     S.objective = "BEAT 3 FAST WORK ROUNDS!";
-    S.sc = { round: 0, timer: 240, maxT: 240, cursor: 14, dir: 1, sortDir: 0, scanX: 0, scanY: 0, targetX: 2, targetY: 1, won: 0 };
+    S.sc = { round: 0, timer: 240, maxT: 240, cursor: 14, dir: 1, sortDir: 0, scanX: 0, scanY: 0, targetX: 2, targetY: 1, won: 0, miss: 0 };
   } else if (id === "VS-1B") {
     S.beat = 1; S.memberName = "HALO"; S.memberPal = 4; S.budget = 40;
     S.objective = "FINISH THE WORK (7/8)";
@@ -720,7 +729,7 @@ function loadScene(id) {
   } else if (id === "VS-2A") {
     S.beat = 2; S.memberName = "EMBER"; S.memberPal = 8; S.budget = 96;
     S.objective = "REACH VALVE & SEND NOTE!";
-    S.sc = { px: 24, py: 86, floor: 1, eye1: 72, eye2: 168, valveOpen: false, modal: false, modalSel: 1, envX: 28, envMoving: false, done: false };
+    S.sc = { px: 24, py: 86, floor: 1, eye1: 72, eye2: 168, spotCd: 0, valveOpen: false, modal: false, modalDebounce: 0, modalSel: 1, envX: 28, envMoving: false, done: false };
   } else if (id === "VS-3A") {
     S.beat = 3; S.memberName = "EMBER"; S.memberPal = 8; S.budget = 90;
     S.objective = "[B] SWAP 1/2/3 · OPEN GATE!";
@@ -733,7 +742,7 @@ function loadScene(id) {
     S.beat = 4; S.memberName = "EMBER"; S.memberPal = 8; S.budget = 96;
     S.objective = "[A] SPIN-DASH TO ARCHIVE!";
     S.sc = {
-      camX: 0, px: 36, py: 88, vx: 1.4, vy: 0, onGround: true, dashTimer: 0, squash: 0,
+      camX: 0, px: 36, py: 88, vx: 1.4, vy: 0, onGround: true, coyote: 6, dashTimer: 0, squash: 0, spotCd: 0,
       trail: [],
       roofs: [
         { x:0, w:130, y:106 }, { x:166, w:120, y:96 }, { x:324, w:140, y:104 },
@@ -753,32 +762,33 @@ function loadScene(id) {
 function stepVS1A() {
   const sc = S.sc;
   S.budget = Math.max(20, S.budget - 0.015);
+  if (sc.miss > 0) sc.miss--;
   if (sc.won > 0) {
     if (--sc.won === 0) {
       sc.round++;
       if (sc.round >= 3) { transitionTo("VS-1B"); return; }
       sc.timer = 240; sc.cursor = 14; sc.dir = 1; sc.sortDir = (sc.round === 1 ? 0 : 2);
-      sc.scanX = 0; sc.scanY = 0; sc.targetX = 2; sc.targetY = 1;
+      sc.scanX = 0; sc.scanY = 0; sc.targetX = 2; sc.targetY = 1; sc.miss = 0;
     }
     return;
   }
-  if (--sc.timer <= 0) { sc.timer = 240; SFX.sfxAlert(); } // forgiving reset in Cold Boot!
+  if (--sc.timer <= 0) { sc.timer = 240; sc.miss = 18; SFX.sfxAlert(); } // forgiving reset in Cold Boot!
   if (sc.round === 0) {
     // LOCK!
-    sc.cursor += sc.dir * 2.2;
+    sc.cursor += sc.dir * 2.1;
     if (sc.cursor > 132 || sc.cursor < 14) sc.dir *= -1;
     if (consume("a")) {
-      if (sc.cursor >= 52 && sc.cursor <= 96) {
-        SFX.sfxWin(); S.hitStop = 5; S.shake = 3; spawnBurst(120, 84, 15, 10, 2.2); sc.won = 22;
-      } else { SFX.sfxAlert(); S.shake = 2; }
+      if (sc.cursor >= 46 && sc.cursor <= 100) {
+        SFX.sfxWin(); S.hitStop = 5; S.shake = 2; spawnBurst(120, 84, 15, 10, 2.2); sc.won = 22;
+      } else { SFX.sfxAlert(); S.shake = 2; sc.miss = 18; }
     }
   } else if (sc.round === 1) {
     // SORT! (Up arrow target!)
     const dirs = ["up","right","down","left"];
     if (consume(dirs[sc.sortDir])) {
-      SFX.sfxWin(); S.hitStop = 5; S.shake = 3; spawnBurst(120, 74, 8, 10, 2.2); sc.won = 22;
+      SFX.sfxWin(); S.hitStop = 5; S.shake = 2; spawnBurst(120, 74, 8, 10, 2.2); sc.won = 22;
     } else if (consume("up") || consume("down") || consume("left") || consume("right")) {
-      SFX.sfxAlert(); S.shake = 2;
+      SFX.sfxAlert(); S.shake = 2; sc.miss = 18;
     }
   } else {
     // SCAN! (move cursor to red diamond + A)
@@ -788,8 +798,8 @@ function stepVS1A() {
     if (consume("down"))  { sc.scanY = Math.min(2, sc.scanY + 1); SFX.sfxTap(); }
     if (consume("a")) {
       if (sc.scanX === sc.targetX && sc.scanY === sc.targetY) {
-        SFX.sfxWin(); S.hitStop = 6; S.shake = 3; spawnBurst(138, 82, 17, 12, 2.4); sc.won = 24;
-      } else { SFX.sfxAlert(); S.shake = 2; }
+        SFX.sfxWin(); S.hitStop = 6; S.shake = 2; spawnBurst(138, 82, 17, 12, 2.4); sc.won = 24;
+      } else { SFX.sfxAlert(); S.shake = 2; sc.miss = 18; }
     }
   }
 }
@@ -822,7 +832,7 @@ function stepVS1C() {
       if (sc.lane !== sc.eyeLane) {
         sc.survived++; SFX.sfxWin(); spawnBurst(72 + sc.lane * 42, 86, 18, 8, 1.8);
         if (sc.survived >= 2) { sc.phase = "folder"; S.objective = "WALK TO FOLDER & TAP [A]"; }
-      } else { SFX.sfxAlert(); S.shake = 3; }
+      } else { SFX.sfxAlert(); S.shake = 2; }
       sc.eyeLane = (sc.eyeLane + 1) % 3;
       sc.eyeTimer = 60;
     }
@@ -841,21 +851,24 @@ function stepVS1C() {
 function stepVS2A() {
   const sc = S.sc;
   S.budget = Math.max(15, S.budget - 0.015);
+  if (sc.spotCd > 0) sc.spotCd--;
   sc.eye1 = 76 + Math.sin(S.tick * 0.04) * 28;
   sc.eye2 = 166 + Math.cos(S.tick * 0.035) * 24;
 
   if (sc.modal) {
+    if (sc.modalDebounce > 0) { sc.modalDebounce--; return; }
     if (consume("left"))  { sc.modalSel = 0; SFX.sfxTap(); }
     if (consume("right")) { sc.modalSel = 1; SFX.sfxTap(); }
     if (consume("a")) {
       sc.modal = false;
       if (sc.modalSel === 0) {
-        // LOUD POST!
-        addAE(8); S.shake = 4;
+        // LOUD POST: immediate alert + WREN caught!
+        addAE(8); S.shake = 2;
         triggerDeathCut("WREN", "LOUD POST", "EMBER", 8, () => { sc.envMoving = true; sc.done = true; transitionTo("VS-3A"); });
       } else {
-        // SECRET DROP!
+        // SECRET DROP: quiet pipe relay saves WREN!
         addAE(2); SFX.sfxWin(); sc.envMoving = true;
+        S.objective = "SECRET NOTE SENT! SAFE!";
       }
     }
     return;
@@ -864,7 +877,8 @@ function stepVS2A() {
   if (sc.envMoving) {
     sc.envX += 2.6;
     if (sc.envX >= 204) {
-      triggerDeathCut("WREN", "PATROL CUT", "EMBER", 8, () => transitionTo("VS-3A"));
+      sc.envMoving = false;
+      transitionTo("VS-3A");
     }
     return;
   }
@@ -872,13 +886,21 @@ function stepVS2A() {
   if (KEYS.left)  sc.px = Math.max(14, sc.px - 1.8);
   if (KEYS.right) sc.px = Math.min(218, sc.px + 1.8);
   // Ladder climbing near x=46 or x=186
-  if ((Math.abs(sc.px - 46) < 14 || Math.abs(sc.px - 186) < 14)) {
-    if (KEYS.up)   sc.py = Math.max(42, sc.py - 1.6);
-    if (KEYS.down) sc.py = Math.min(126, sc.py + 1.6);
+  if ((Math.abs(sc.px - 46) < 16 || Math.abs(sc.px - 186) < 16)) {
+    if (KEYS.up)   sc.py = Math.max(46, sc.py - 1.6);
+    if (KEYS.down) sc.py = Math.min(130, sc.py + 1.6);
+  }
+  // Real spotlight cone hazard from patrolling watchers!
+  const hit1 = sc.py < 62 && Math.abs(sc.px - sc.eye1) < 15;
+  const hit2 = sc.py >= 62 && sc.py < 108 && Math.abs(sc.px - sc.eye2) < 15;
+  if ((hit1 || hit2) && sc.spotCd === 0) {
+    sc.spotCd = 45; addAE(2); SFX.sfxAlert(); S.shake = 2;
+    spawnBurst(sc.px, sc.py, 16, 6, 1.6);
+    sc.px = Math.max(18, sc.px - 16);
   }
   // Reach central brass valve (x=120, y=86)
   if (Math.abs(sc.px - 120) < 22 && Math.abs(sc.py - 86) < 24 && consume("a")) {
-    sc.valveOpen = true; sc.modal = true; SFX.sfxTap();
+    sc.valveOpen = true; sc.modal = true; sc.modalDebounce = 6; SFX.sfxTap();
   }
 }
 
@@ -902,13 +924,13 @@ function stepVS3A() {
   if (KEYS.up)    b.y = Math.max(22, b.y - 1.6);
   if (KEYS.down)  b.y = Math.min(80, b.y + 1.6);
 
-  // Bot 0 (EMBER): stand on pressure plate (y >= 56) — HALO's ghost anchors right half!
+  // Bot 0 (EMBER): stand on pressure plate (y >= 54) — HALO's ghost anchors right half!
   if (sc.active === 0 && b.y >= 54 && !b.done) {
-    b.done = true; SFX.sfxWin(); S.hitStop = 4; spawnBurst(41, 88, 11, 8, 1.8);
+    b.done = true; SFX.sfxWin(); S.hitStop = 4; spawnBurst(41, 88, 18, 8, 1.8);
   }
-  // Bot 1 (SIGIL): reach terminal (y <= 58) + press A
+  // Bot 1 (SIGIL): reach terminal (y <= 60) + press A
   if (sc.active === 1 && b.y <= 60 && consume("a") && !b.done) {
-    b.done = true; SFX.sfxWin(); S.hitStop = 4; spawnBurst(120, 68, 15, 8, 1.8);
+    b.done = true; SFX.sfxWin(); S.hitStop = 4; spawnBurst(120, 68, 18, 8, 1.8);
   }
   // Bot 2 (DRIFT): walk into now-green blast door (y <= 56) once 1 & 2 are done!
   const gateOpen = sc.bots[0].done && sc.bots[1].done;
@@ -923,21 +945,24 @@ function stepVS4A() {
   S.budget = Math.max(15, S.budget - 0.015);
   sc.squash *= 0.82;
   if (sc.dashTimer > 0) sc.dashTimer--;
+  if (sc.spotCd > 0) sc.spotCd--;
+  if (sc.onGround) sc.coyote = 6; else if (sc.coyote > 0) sc.coyote--;
 
   const moveX = (KEYS.right ? 2.4 : (KEYS.left ? -1.4 : 1.0)) + (sc.dashTimer > 0 ? 1.8 : 0);
   sc.px += moveX;
 
-  // Boost pad launch!
+  // Boost pad launch (arcs cleanly over rooftop gaps!)
   for (const bx of sc.boosts) {
     if (sc.onGround && Math.abs(sc.px - bx) < 12) {
-      sc.dashTimer = 26; sc.vy = -2.2; sc.onGround = false; SFX.sfxJump(); spawnBurst(sc.px - sc.camX, sc.py, 15, 8, 2.0);
+      sc.dashTimer = 28; sc.vy = -4.2; sc.onGround = false; sc.coyote = 0;
+      SFX.sfxJump(); spawnBurst(sc.px - sc.camX, sc.py, 15, 8, 2.0);
     }
   }
 
-  // Jump / Spin-Dash on [A]!
+  // Jump / Spin-Dash on [A] (with 6-frame coyote time!)
   if (consume("a")) {
-    if (sc.onGround) {
-      sc.vy = -5.4; sc.onGround = false; sc.dashTimer = 24; sc.squash = -0.25;
+    if (sc.onGround || sc.coyote > 0) {
+      sc.vy = -5.4; sc.onGround = false; sc.coyote = 0; sc.dashTimer = 24; sc.squash = -0.25;
       SFX.sfxJump(); spawnBurst(sc.px - sc.camX, sc.py + 12, 11, 6, 1.6);
     } else if (sc.dashTimer <= 4) {
       sc.dashTimer = 18; sc.vy = Math.min(sc.vy, -1.6); SFX.sfxTap();
@@ -955,6 +980,12 @@ function stepVS4A() {
       sc.py = r.y - 14; sc.vy = 0; sc.onGround = true; sc.checkpointIdx = Math.max(sc.checkpointIdx, i);
       if (prevY < sc.py - 1) sc.squash = 0.24;
     }
+  }
+
+  // Helicopter spotlight hazard (Spin-Dash blasts safely through!)
+  if (sc.dashTimer === 0 && sc.spotCd === 0 && Math.abs(sc.px - sc.heliX) < 14 && sc.py > 36) {
+    sc.spotCd = 45; addAE(2); SFX.sfxAlert(); S.shake = 2;
+    spawnBurst(sc.px - sc.camX, sc.py, 15, 6, 1.8);
   }
 
   // Trail afterimages during Spin-Dash
@@ -986,9 +1017,8 @@ function stepVS4A() {
     return;
   }
 
-  // Reach Sunset Archive Tower at x >= 770 -> Victory!
+  // Reach Sunset Archive Tower at x >= 770 -> Honest Victory!
   if (sc.px >= 770) {
-    if (S.count > 19) S.count = 19;
     SFX.sfxWin();
     S.mode = "CLOSING";
   }
@@ -1057,8 +1087,11 @@ function renderVS1A(fb) {
       if (isT) fb.drawText("◆", nx+11, ny+3, 21, 1, "center", true);
       else fb.fillRect(nx+10, ny+6, 2, 2, 5);
       if (isC) fb.rect(nx-2, ny-2, 26, 18, 21);
+      if (isC && isT) drawButtonChip(fb, "A", nx+20, ny-4, 15, 7);
     }
   }
+  if (sc.won > 0) fb.drawText("GREAT!", wx+74, wy+4, 18, 1, "center", true);
+  else if (sc.miss > 0) fb.drawText("TRY AGAIN!", wx+74, wy+4, 17, 1, "center", true);
   blitSprite(fb, getSprite(((S.tick >> 4) & 1) ? "idle1" : "idle0", 8), wx + ww - 26, wy + wh - 26, 2, 0, sc.won > 14);
   drawFuseBomb(fb, ox + 12, oy + 85, 134, sc.timer / sc.maxT, sc.timer < 80);
 }
@@ -1237,12 +1270,15 @@ function renderVS3A(fb) {
     } else if (i === 1) {
       fb.fillRect(p.px+14, 50, 46, 22, 7); fb.fillRect(p.px+16, 52, 42, 18, 0);
       fb.fillRect(p.px+20, 58, 28, 3, b.done ? 18 : 11); fb.fillRect(p.px+20, 63, 18, 3, 15);
+      if (active && b.y <= 60 && !b.done) drawButtonChip(fb, "A", p.px+52, 44, 15, 7);
     } else {
       fb.fillRect(p.px+20, 44, 34, 32, 7); fb.fillRect(p.px+22, 46, 30, 28, gateOpen ? 18 : 17); fb.fillRect(p.px+22, 46, 30, 2, 21);
       fb.drawText(gateOpen ? "GO" : "!", p.px+37, 57, 7, 1, "center", false, false);
     }
     blitSprite(fb, getSprite(((S.tick >> 3) & 1) ? "walk0" : "idle0", p.col), p.px + b.x - 6, 20 + b.y - 6);
-    fb.drawText(p.verb, p.px+37, 108, 4, 1, "center", false, false);
+    const vText = i === 0 ? (b.done ? "LOCKED ON!" : p.verb) : (i === 1 ? (b.done ? "HACKED!" : p.verb) : (gateOpen ? "GO UP!" : p.verb));
+    const vCol  = (i < 2 && b.done) || (i === 2 && gateOpen) ? 18 : 4;
+    fb.drawText(vText, p.px+37, 108, vCol, 1, "center", false, false);
   }
   // Clean bottom wire bus above text!
   fb.fillRect(4, 126, 232, 22, 7); fb.fillRect(6, 128, 228, 18, 2);
@@ -1334,14 +1370,19 @@ function renderVS4A(fb) {
 function renderPause(fb) {
   fb.fillRect(0, 16, 240, 136, 0, 1, true);
   fb.drawFrame(16, 20, 208, 124, 1, 2, true);
-  fb.drawText("PAUSED — TIME STOPPED", 120, 28, 4, 1, "center", false, true, true);
-  drawMiniEye(fb, 28, 44, S.rung, true);
-  fb.drawText(S.rung >= 2 ? "WATCHERS ARE ALERT!" : "ALL QUIET FOR NOW", 46, 44, 15, 1, "left", false, true, true);
-  const items = ["KEEP PLAYING", SFX.muted ? "SOUND: OFF" : "SOUND: ON", "RESTART SLICE"];
+  fb.drawText("PAUSED — TIME STOPPED", 120, 27, 4, 1, "center", false, true, true);
+  drawMiniEye(fb, 28, 42, S.rung, true);
+  fb.drawText(S.rung >= 2 ? "WATCHERS ARE ALERT!" : "ALL QUIET FOR NOW", 46, 42, 15, 1, "left", false, true, true);
+  const items = [
+    "KEEP PLAYING",
+    SFX.muted ? "SOUND: OFF" : "SOUND: ON",
+    S.shakeEnabled ? "SHAKE: ON" : "SHAKE: OFF",
+    "RESTART SLICE"
+  ];
   for (let i = 0; i < items.length; i++) {
-    fb.drawText((S.pauseSel === i ? "▶ " : "  ") + items[i], 36, 72 + i * 16, S.pauseSel === i ? 15 : 4, 1, "left", false, true, true);
+    fb.drawText((S.pauseSel === i ? "▶ " : "  ") + items[i], 36, 62 + i * 14, S.pauseSel === i ? 15 : 4, 1, "left", false, true, true);
   }
-  fb.drawText(`LOST FRIENDS: ${S.receipts.length}`, 28, 126, 5, 1, "left", false, true, true);
+  fb.drawText(`LOST FRIENDS: ${S.receipts.length}`, 28, 128, 5, 1, "left", false, true, true);
 }
 
 function renderClosing(fb) {
@@ -1381,11 +1422,13 @@ const img32 = new Uint32Array(imgData.data.buffer);
 
 function resize() {
   const vv = window.visualViewport;
+  const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
   const vw = (vv ? vv.width : window.innerWidth) - 16;
-  const vh = (vv ? vv.height : window.innerHeight) - 170;
-  const scale = Math.max(1, Math.floor(Math.min(vw / W, vh / H)));
-  canvas.style.width = `${W * scale}px`;
-  canvas.style.height = `${H * scale}px`;
+  const vh = (vv ? vv.height : window.innerHeight) - 210;
+  // Exact integer scaling in physical device pixels so phones get crisp 3x/4x Retina instead of tiny 1x!
+  const physScale = Math.max(1, Math.floor(Math.min((vw * dpr) / W, (vh * dpr) / H)));
+  canvas.style.width = `${(W * physScale) / dpr}px`;
+  canvas.style.height = `${(H * physScale) / dpr}px`;
   ctx2d.imageSmoothingEnabled = false;
 }
 window.addEventListener("resize", resize);
@@ -1402,6 +1445,7 @@ function stepFrame() {
   }
   if (S.toastTimer > 0) S.toastTimer--;
   if (S.countFlash > 0) S.countFlash--;
+  if (S.menuDebounce > 0) S.menuDebounce--;
   if (S.shake > 0.1) S.shake *= Math.exp(-9 / 60); else S.shake = 0;
 
   // Overlap-safe hit-stop: freeze physics while VFX/flash hold peak contrast!
@@ -1417,16 +1461,18 @@ function stepFrame() {
     return;
   }
   if (S.mode === "CLOSING") {
-    if (consume("a") || consume("start")) startNewRun();
+    if (S.menuDebounce === 0 && (consume("a") || consume("start"))) startNewRun();
     return;
   }
   if (S.mode === "PAUSE") {
+    if (S.menuDebounce > 0) return;
     if (consume("start") || consume("b")) { S.mode = "PLAY"; SFX.sfxTap(); return; }
-    if (consume("up"))   { S.pauseSel = (S.pauseSel + 2) % 3; SFX.sfxTap(); }
-    if (consume("down")) { S.pauseSel = (S.pauseSel + 1) % 3; SFX.sfxTap(); }
+    if (consume("up"))   { S.pauseSel = (S.pauseSel + 3) % 4; SFX.sfxTap(); }
+    if (consume("down")) { S.pauseSel = (S.pauseSel + 1) % 4; SFX.sfxTap(); }
     if (consume("a")) {
       if (S.pauseSel === 0) S.mode = "PLAY";
       else if (S.pauseSel === 1) toggleMute();
+      else if (S.pauseSel === 2) { S.shakeEnabled = !S.shakeEnabled; SFX.sfxTap(); }
       else startNewRun();
     }
     return;
@@ -1441,7 +1487,7 @@ function stepFrame() {
   }
 
   // PLAY mode
-  if (consume("start")) { S.mode = "PAUSE"; S.pauseSel = 0; SFX.sfxTap(); return; }
+  if (consume("start")) { S.mode = "PAUSE"; S.pauseSel = 0; S.menuDebounce = 6; SFX.sfxTap(); return; }
   SFX.tickMusic(S.beat);
   if (S.scene === "VS-1A") stepVS1A();
   else if (S.scene === "VS-1B") stepVS1B();
@@ -1452,8 +1498,9 @@ function stepFrame() {
 }
 
 function renderFrame() {
-  const sx = S.shake > 0.2 ? Math.round((rand() * 2 - 1) * S.shake) : 0;
-  const sy = S.shake > 0.2 ? Math.round((rand() * 2 - 1) * S.shake) : 0;
+  const amp = S.shakeEnabled ? Math.min(2, S.shake) : 0;
+  const sx = amp > 0.2 ? Math.round((rand() * 2 - 1) * amp) : 0;
+  const sy = amp > 0.2 ? Math.round((rand() * 2 - 1) * amp) : 0;
   fb.setShake(sx, sy);
 
   if (S.mode === "TITLE") renderTitle(fb);
