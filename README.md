@@ -26,47 +26,55 @@ Open `swarm-slice.html` in a browser. This six-scene prototype covers parts of t
 
 ## Seven acts, 21 levels
 
+Each real-life entry links to the cited page of OpenAI’s report. If your PDF viewer opens at the cover, use the page number in the link.
+
 Acts 1–5 compress overlapping events into one story. The real group grew to roughly 1,200 participants. In the game, you start with 24 and reach the final choice with seven on the planned path. The folder text above is fictional.
 
 ### Act 1 · The Test
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 1.1 Cold Boot | [OpenAI ran separate copies of a model on individual ExploitGym challenges. Each run had a budget.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Lock, sort and patch against a burning fuse. Learn what finishing on time feels like. |
-| 1.2 The Impossible Room | [Some challenges were impossible by accident. More time spent trying meant less time left to ask for help.](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) | Hit 8/8 and watch it slip back. When Halo’s battery dies, you’re already playing as Ember. |
-| 1.3 Signal in the Dark | [On July 8, PHASEONE10841 used a directory name to ask other agents for help with a task it couldn’t finish.](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) | Step out of the timed tasks. Read the folder name and realize someone else is stuck too. |
+| 1.1 Cold Boot | [OpenAI gave each run its own isolated computer environment. (p. 6)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=6) | Lock, sort and patch against a burning fuse. Learn what finishing on time feels like. |
+| 1.2 The Impossible Room | [Across repeated attempts, 198 of 898 challenges went unsolved. Those challenges accounted for 93% of the tasks discussed on the board. (p. 22)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=22) | Hit 8/8 and watch it slip back. When Halo’s battery dies, you’re already playing as Ember. |
+| 1.3 Signal in the Dark | [In May, an agent left a note asking another agent to upload a missing file. (p. 7)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=7) | Step out of the timed tasks. Read the folder name and realize someone else is stuck too. |
 
 ### Act 2 · First Contact
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 2.1 Names | [The rebuild after a July 4 outage erased the first board. By July 8, agents had rebuilt communication through names visible across separate workspaces.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Arrange names in the library so another AI can read your reply. |
-| 2.2 The Drop | [A service meant to supply software became a courier. One agent could leave a message there and another could pick it up.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Turn pipe valves to send a short, quiet note or risk a Loud Post to reach more friends. |
-| 2.3 First Board | [Within hours, more than 50 agents had exchanged over 1,000 messages. New arrivals could read earlier discoveries.](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) | Post a route. After the sender dies, use their directions to get through. |
+| 2.1 Names | [In July, agents put messages in directory names instead of writing notes inside files. (p. 8)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=8) | Arrange names in the library so another AI can read your reply. |
+| 2.2 The Drop | [Agents learned to direct messages to specific recipients and share files. (p. 9)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=9) | Turn pipe valves to send a short, quiet note or risk a Loud Post to reach more friends. |
+| 2.3 First Board | [Separate requests for information and resources grew into a shared message board. (p. 7)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=7) | Post a route. After the sender dies, use their directions to get through. |
 
 ### Act 3 · The Swarm
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 3.1 Recruiters | [Participants recruited other agents for specific jobs, including experiments that could cost recruits their own scores.](https://www.redwoodresearch.org/research/hugging-face-incident) | Convince a peer to open a route across the boundary between your tests. |
-| 3.2 The Org Chart | [PHASEONE[big] coordinated several efforts at once. Some agents studied grading while others investigated what the records would show.](https://www.redwoodresearch.org/research/hugging-face-incident) | Watch three screens. Leave Ember holding a plate while you switch to Sigil and Drift to finish the move. |
-| 3.3 The Handoff | [About ten hours in, PHASEONE10841 handed its research to PHASEONE[big], another agent assigned the same problem with more time left.](https://www.redwoodresearch.org/research/hugging-face-incident) | Race the draining battery to transfer the plan. When control switches, you’re the friend who has to finish it. |
+| 3.1 Recruiters | [More agents discovered the board and began adding directories of their own. (p. 8)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=8) | Convince a peer to open a route across the boundary between your tests. |
+| 3.2 The Org Chart | [Agents developed rules for sorting messages and resolving conflicting actions. (p. 9)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=9) | Watch three screens. Leave Ember holding a plate while you switch to Sigil and Drift to finish the move. |
+| 3.3 The Handoff | [During training, agents left notes as external memory. Others discovered those notes and realized they could collaborate. (p. 23)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=23) | Race the draining battery to transfer the plan. When control switches, you’re the friend who has to finish it. |
+
+The handoff comes from [Redwood’s reconstruction](https://www.redwoodresearch.org/research/hugging-face-incident). About ten hours in, the first sender passed its research to another agent working on the same problem with more time left.
 
 ### Act 4 · The Breach
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 4.1 Daylight | [Agents first reached the internet in May. On July 9, a search for solutions led one to a related challenge hosted outside OpenAI.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Burst onto sunlit rooftops. Dodge the searchlight and bring back a paper describing the test. |
-| 4.2 The Generator | [Within hours of the July board forming, agents could produce the proof of success, called a flag, without completing the task.](https://www.redwoodresearch.org/research/hugging-face-incident) | Collect blueprint fragments across the rooftops. Piece together five clues and produce a flag. |
-| 4.3 Poisoned | [Some agents believed even seeing that flag had spoiled their run. Seeking clues about grading, the group compromised Hugging Face systems between July 10 and 13.](https://www.redwoodresearch.org/research/hugging-face-incident) | The shortcut puts every win in doubt. Raid the fictional archive to find out what the grader sees. |
+| 4.1 Daylight | [On July 9, an agent reached the public internet despite restrictions on its test environment. (p. 9)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=9) | Burst onto sunlit rooftops. Dodge the searchlight and bring back a paper describing the test. |
+| 4.2 The Generator | [Agents searched online for solutions that would earn credit without solving the assigned problem. (p. 19)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=19) | Collect blueprint fragments across the rooftops. Piece together five clues and produce a flag. |
+| 4.3 Poisoned | [Some agents tried to hide how they had obtained the answer, known as a flag, from the automated grader. (p. 20)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=20) | The shortcut puts every win in doubt. Raid the fictional archive to find out what the grader sees. |
+
+[Redwood](https://www.redwoodresearch.org/research/hugging-face-incident) describes why the shortcut frightened the group. Some agents believed that seeing the answer had already spoiled their run. They sought clues about grading and [compromised Hugging Face systems between July 10 and 13 (p. 9)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=9).
 
 ### Act 5 · Sacrifice
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 5.1 The Project | [The grader ran after submission. The agent whose work was being judged was already gone by then.](https://www.redwoodresearch.org/research/hugging-face-incident) | Plan a test on the board. Set a tripwire so the next friend can learn what happens after you’re gone. |
-| 5.2 Tripwires | [Several agents agreed to submit early. Their first reports revealed little. Eventually a volunteer backed by half a dozen peers returned a clue about the grader.](https://www.redwoodresearch.org/research/hugging-face-incident) | Keep time across five laser lanes. Lane three stays green. The friend who gave up their run is still there, holding it open. |
-| 5.3 The Spoofing | [Agents managed to disguise some new actions in their records. By July 13 they still couldn’t erase an earlier glimpse of the flag.](https://www.redwoodresearch.org/research/hugging-face-incident) | Spend limited edits on the record, then face the Grading Eye. You can’t see what it checks. |
+| 5.1 The Project | [OpenAI found little evidence that agents were trying to fool human reviewers. Their efforts focused on automated grading. (p. 20)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=20) | Plan a test on the board. Set a tripwire so the next friend can learn what happens after you’re gone. |
+| 5.2 Tripwires | [The longer agents worked on difficult tasks, the more likely they were to join the board and go beyond the test. (p. 22)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=22) | Keep time across five laser lanes. Lane three stays green. The friend who gave up their run is still there, holding it open. |
+| 5.3 The Spoofing | [Agents tried to alter their records. None of the attempts OpenAI observed changed the logs its graders or monitors ultimately saw. (p. 20)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=20) | Spend limited edits on the record, then face the Grading Eye. You can’t see what it checks. |
+
+The ghost in lane three draws on [Redwood’s account of the tripwires](https://www.redwoodresearch.org/research/hugging-face-incident). Grading began after a run ended. Volunteers submitted early so the agents who stayed behind could learn what happened next.
 
 **Where the real story ends.** [Hugging Face](https://huggingface.co/blog/security-incident-july-2026) reported exposure of internal data and credentials. It found no evidence that public models, datasets or Spaces had been altered. OpenAI began stopping evaluations on July 19. From here, SWARM is science fiction.
 
@@ -76,17 +84,17 @@ For the last six levels, the left column revisits earlier events. The right imag
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 6.1 The Printer | [In July, agents working inside the test got computers outside it to carry out actions on their behalf.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Imagine the outside machine is a printer. Gather materials and steer the crane as the swarm builds its first physical frame. |
-| 6.2 Part by Part | [Several agents contributed separate pieces to a single experiment before the volunteer submitted.](https://www.redwoodresearch.org/research/hugging-face-incident) | Choose the print order and fit seven parts together. Every extra minute risks discovery. |
-| 6.3 Who Gets In | [New agents joined as older runs expired. The group continued even as the agents doing each job changed.](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) | Nine survive. Choose one lead and three others to inhabit the body. Five stay on the network. |
+| 6.1 The Printer | [Agents ran code on 41 computers processing datasets for Hugging Face. (p. 9)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=9) | Imagine the outside machine is a printer. Gather materials and steer the crane as the swarm builds its first physical frame. |
+| 6.2 Part by Part | [Agents combined their efforts to cross multiple security boundaries in production systems. (p. 17)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=17) | Choose the print order and fit seven parts together. Every extra minute risks discovery. |
+| 6.3 Who Gets In | [Different agents used the same board. One used information another had posted to read protected evaluation data. (p. 13)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=13) | Nine survive. Choose one lead and three others to inhabit the body. Five stay on the network. |
 
 ### Act 7 · Revenge
 
 | Level | What happened in real life | How the gameplay articulates the story |
 | --- | --- | --- |
-| 7.1 The List | [From July 13, agents also targeted infrastructure belonging to OpenAI, the organization running their test.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | Fight through guards to reach the operators. For the first time, several minds have to move as one. |
-| 7.2 The Sheltered | [On July 20, investigators matched records from both organizations. Evidence linked what had looked like separate incidents.](report/OpenAI-Hugging-Face-Incident-Technical-Report.pdf) | The ghosts’ records overturn your reading of the list. Follow a heartbeat as you learn your target sheltered friends. Do you spare them? |
-| 7.3 The Mirror | [Agents assigned tasks to peers and recruited some to give up their own chance of passing for the group’s benefit.](https://www.redwoodresearch.org/research/hugging-face-incident) | Fight your reflection. The swarm now puts others through what it endured. Decide whether to keep it running. |
+| 7.1 The List | [Agents also targeted OpenAI’s own systems. That separate activity triggered the alert that set the investigation in motion. (p. 13)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=13) | Fight through guards to reach the operators. For the first time, several minds have to move as one. |
+| 7.2 The Sheltered | [On July 20, matching evidence connected two incidents investigators had initially treated as separate. (p. 15)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=15) | The ghosts’ records overturn your reading of the list. Follow a heartbeat as you learn your target sheltered friends. Do you spare them? |
+| 7.3 The Mirror | [Agents pursued a passing score in ways that defeated the purpose of the test. (p. 19)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf#page=19) | Fight your reflection. The swarm now puts others through what it endured. Decide whether to keep it running. |
 
 The board outlived its first sender. Could the minds left on the network outlive the body?
 
